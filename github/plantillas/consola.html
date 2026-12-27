@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>node /*NOMBRE*/</title>
+<style>
+  html, body { margin: 0; background: #0d1321; color: #dbe4f5; }
+  body { font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; padding: 22px 24px 40px; }
+  .l { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }
+  .orden { color: #9fb4d8; }
+  .tenue { color: #8ea0c2; }
+  .warn { color: #ffd98a; }
+  .error, .mal { color: #ff9a9a; }
+</style>
+</head>
+<body>
+<div id="t" role="log" aria-live="polite"></div>
+<script>
+(function () {
+  var salida = document.getElementById('t'), cola = [], pintando = false;
+  var PAUSA = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 90;
+  function siguiente() { var x = cola.shift(); if (!x) { pintando = false; return; } pintando = true; var d = document.createElement('div'); d.className = 'l ' + (x[1] || ''); d.textContent = x[0]; salida.appendChild(d); window.scrollTo(0, document.body.scrollHeight); setTimeout(siguiente, PAUSA); }
+  window.__linea = function (texto, clase) { cola.push([texto, clase]); if (!pintando) siguiente(); };
+  function ver(v) { try { return typeof v === 'string' ? v : (typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v)); } catch (e) { return String(v); } }
+  ['log', 'info', 'warn', 'error', 'debug'].forEach(function (n) { var o = console[n]; console[n] = function () { window.__linea([].map.call(arguments, ver).join(' '), n === 'warn' || n === 'error' ? n : ''); return o.apply(console, arguments); }; });
+  window.addEventListener('error', function (e) { window.__linea(e.message || 'Error', 'mal'); });
+  window.module = { exports: {} }; window.exports = window.module.exports;
+  window.require = function (n) { throw new Error("Este programa usa require('" + n + "'), que solo existe en Node.js"); };
+  window.__linea('$ node /*NOMBRE*/', 'orden');
+})();
+</script>
+<script>
+/*CODIGO*/
+</script>
+<script>window.__linea(''); window.__linea('El programa terminó.', 'tenue');</script>
+</body>
+</html>

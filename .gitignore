@@ -1,0 +1,16 @@
+node_modules/
+# Nunca subir: el código del currículum y el currículum sin cifrar
+codigo-cv.txt
+src/cv-privado*.json
+# Privado: de qué ramos sale cada tema del árbol
+conocimientos-origen.md
+# Copias locales de los repositorios de GitHub y archivos de trabajo (se regeneran con "npm run github")
+github/repos/
+github/demos/
+github/informe.json
+# Enlace local con el proyecto de Vercel y variables de entorno
+.vercel
+.env*
+.DS_Store
+.og-lamina.html
+NOTAS-TRABAJO.md

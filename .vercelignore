@@ -1,0 +1,14 @@
+# Red de seguridad: el sitio se publica desde la carpeta publicar/ (cd publicar && npx vercel).
+# Si alguna vez se ejecuta "vercel" desde esta carpeta por error, esto evita que suba algo privado o intente compilar.
+/codigo-cv.txt
+/src
+/github
+/node_modules
+/capturas
+/*.mjs
+/*.py
+/package.json
+/package-lock.json
+/*.md
+/.gitignore
+/vista-previa

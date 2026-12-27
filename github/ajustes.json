@@ -1,0 +1,88 @@
+{
+  "usuario": "itsdamanes",
+  "autores": [
+    "Ignacio",
+    "Itsdamanes",
+    "itsdamanes",
+    "unknown",
+    "Facultad Ingeniería y Ciencias",
+    "Ignacio Munoz damanes"
+  ],
+  "ocultar": {},
+  "ocultarVersiones": [],
+  "plantillas": [
+    "and save to reload",
+    "and save to test HMR",
+    "If you see this green button"
+  ],
+  "proyectos": {
+    "Proyecto-postcard": {
+      "titulo": "Postal",
+      "resumen": "Una postal con espacio para el mensaje y los datos de envío, maquetada con HTML y CSS."
+    },
+    "Instagram-Feed": {
+      "titulo": "Feed de Instagram",
+      "resumen": "Un feed de Instagram con tres publicaciones, en HTML y CSS."
+    },
+    "Proyecto-semana1-instagramPost": {
+      "titulo": "Publicación de Instagram",
+      "resumen": "Una publicación de Instagram con cabecera, foto e iconos, en HTML y CSS."
+    },
+    "Proyecto-boostrap": {
+      "titulo": "Perfil de Instagram con Bootstrap",
+      "resumen": "Un perfil de Instagram con barra de navegación, rejilla de fotos y tarjetas, armado con Bootstrap."
+    },
+    "instagram-post-Proyect": {
+      "titulo": "Publicación de Instagram, segunda versión",
+      "resumen": "El ejercicio de la publicación de Instagram, rehecho desde cero cuatro meses después."
+    },
+    "boostrap-Proyect": {
+      "titulo": "Perfil con Bootstrap, segunda versión",
+      "resumen": "El perfil de Instagram con Bootstrap, rehecho desde cero cuatro meses después."
+    },
+    "Form-proyect": {
+      "titulo": "Formulario de pago",
+      "resumen": "Un formulario de pago con datos de tarjeta, monto, dirección y mensaje, hecho con Bootstrap."
+    },
+    "P-excuse-generator": {
+      "titulo": "Generador de excusas",
+      "resumen": "Arma una excusa al azar combinando cuatro listas de palabras, en JavaScript."
+    },
+    "Domain-name-generator": {
+      "titulo": "Generador de nombres de dominio",
+      "resumen": "Tres bucles anidados combinan palabras y escriben en la consola todos los dominios posibles."
+    },
+    "Testing-Jest-proyect": {
+      "titulo": "Conversor de monedas con pruebas",
+      "resumen": "Funciones que convierten euros a dólares, yenes y libras, con sus pruebas unitarias en Jest."
+    },
+    "landingPage-with-REACT": {
+      "titulo": "Landing page con React",
+      "resumen": "Una landing con barra de navegación, cabecera, tarjetas y pie, separada en componentes de React."
+    },
+    "react-page-1": {
+      "titulo": "One Page Wonder en React",
+      "resumen": "Una landing de una sola página con secciones alternadas, hecha con componentes de React y Bootstrap."
+    },
+    "simpleCounter-proyect": {
+      "titulo": "Contador de segundos",
+      "resumen": "Un contador de segundos hecho con React."
+    },
+    "Final-proyect-4geeks": {
+      "titulo": "Proyecto final de 4Geeks",
+      "resumen": "Dos vistas de un marketplace de libros hechas en React: el detalle de un libro y la página de soporte."
+    },
+    "Taller-1-": {
+      "titulo": "Taller de Python: encuesta de hábitos",
+      "resumen": "Un cuaderno que genera una encuesta ficticia de 50 respuestas y la lee desde un archivo."
+    },
+    "Filoso_IA": {
+      "titulo": "FilosoIA",
+      "resumen": "Portada editorial sobre filosofía e inteligencia artificial, con artículos y comentarios que se guardan en el navegador."
+    }
+  },
+  "apps": {
+    "Final-proyect-4geeks/react-app-BOOKS-DETAILS/my-react-app": "Detalle de libro",
+    "Final-proyect-4geeks/react-app-SUPPORT": "Soporte"
+  }
+}

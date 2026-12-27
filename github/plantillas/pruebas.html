@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>npx jest</title>
+<style>
+  html, body { margin: 0; background: #0d1321; color: #dbe4f5; }
+  body { font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; padding: 22px 24px 40px; }
+  .l { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }
+  .orden { color: #9fb4d8; }
+  .tenue { color: #8ea0c2; }
+  .bien, .ok { color: #7fe3a5; }
+  .mal { color: #ff9a9a; }
+  .fuerte { font-weight: 700; color: #fff; }
+</style>
+</head>
+<body>
+<div id="t" role="log" aria-live="polite"></div>
+<script>
+(function () {
+  var ARCHIVOS = /*ARCHIVOS*/, PRUEBAS = /*PRUEBAS*/;
+  var salida = document.getElementById('t'), cola = [], pintando = false;
+  var PAUSA = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 75;
+  function siguiente() { var x = cola.shift(); if (!x) { pintando = false; return; } pintando = true; var d = document.createElement('div'); d.className = 'l ' + (x[1] || ''); d.textContent = x[0]; salida.appendChild(d); window.scrollTo(0, document.body.scrollHeight); setTimeout(siguiente, PAUSA); }
+  function linea(texto, clase) { cola.push([texto, clase]); if (!pintando) siguiente(); }
+  ['log', 'info', 'warn', 'error'].forEach(function (n) { var o = console[n]; console[n] = function () { linea('  console.' + n + '   ' + [].map.call(arguments, String).join(' '), 'tenue'); return o.apply(console, arguments); }; });
+
+  // require() para los archivos del proyecto
+  var modulos = {};
+  function unir(desde, ruta) { var fuera = []; desde.split('/').slice(0, -1).concat(ruta.split('/')).forEach(function (p) { if (p === '..') fuera.pop(); else if (p && p !== '.') fuera.push(p); }); return fuera.join('/'); }
+  function requerir(desde) {
+    return function (ruta) {
+      if (ruta.charAt(0) !== '.') throw new Error("El módulo '" + ruta + "' no está disponible en el navegador");
+      var base = unir(desde, ruta), c = [base, base + '.js', base + '/index.js'].filter(function (x) { return Object.prototype.hasOwnProperty.call(ARCHIVOS, x); })[0];
+      if (!c) throw new Error("No se encontró el archivo '" + ruta + "'");
+      if (!modulos[c]) { var m = modulos[c] = { exports: {} }; new Function('module', 'exports', 'require', ARCHIVOS[c] + '\n//# sourceURL=' + c)(m, m.exports, requerir(c)); }
+      return modulos[c].exports;
+    };
+  }
+
+  // expect(), con los comparadores más usados de Jest
+  function igual(a, b) { if (Object.is(a, b)) return true; if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return false; if (Array.isArray(a) !== Array.isArray(b)) return false; var ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every(function (k) { return igual(a[k], b[k]); }); }
+  function ver(v) { try { return typeof v === 'function' ? '[función]' : (typeof v === 'object' || typeof v === 'string' ? JSON.stringify(v) : String(v)); } catch (e) { return String(v); } }
+  function expect(real) {
+    function comparadores(negado) {
+      function revisar(cumple, esperado) { if (cumple === negado) throw new Error('Se esperaba' + (negado ? ' que no fuera' : '') + ': ' + esperado + '\n      Se recibió: ' + ver(real)); }
+      return {
+        toBe: function (x) { revisar(Object.is(real, x), ver(x)); },
+        toEqual: function (x) { revisar(igual(real, x), ver(x)); },
+        toStrictEqual: function (x) { revisar(igual(real, x), ver(x)); },
+        toBeTruthy: function () { revisar(!!real, 'un valor verdadero'); },
+        toBeFalsy: function () { revisar(!real, 'un valor falso'); },
+        toBeNull: function () { revisar(real === null, 'null'); },
+        toBeUndefined: function () { revisar(real === undefined, 'undefined'); },
+        toBeDefined: function () { revisar(real !== undefined, 'un valor definido'); },
+        toBeNaN: function () { revisar(real !== real, 'NaN'); },
+        toBeGreaterThan: function (x) { revisar(real > x, 'mayor que ' + x); },
+        toBeGreaterThanOrEqual: function (x) { revisar(real >= x, 'mayor o igual que ' + x); },
+        toBeLessThan: function (x) { revisar(real < x, 'menor que ' + x); },
+        toBeLessThanOrEqual: function (x) { revisar(real <= x, 'menor o igual que ' + x); },
+        toBeCloseTo: function (x, d) { revisar(Math.abs(real - x) < Math.pow(10, -(d == null ? 2 : d)) / 2, 'cerca de ' + x); },
+        toContain: function (x) { revisar(real != null && real.indexOf(x) !== -1, 'que contenga ' + ver(x)); },
+        toHaveLength: function (x) { revisar(real != null && real.length === x, 'largo ' + x); },
+        toMatch: function (x) { revisar(x instanceof RegExp ? x.test(real) : String(real).indexOf(x) !== -1, 'que coincida con ' + x); },
+        toBeInstanceOf: function (x) { revisar(real instanceof x, 'una instancia de ' + (x && x.name)); },
+        toHaveProperty: function (k) { revisar(real != null && k in Object(real), 'la propiedad ' + k); },
+        toThrow: function () { var lanzo = false; try { real(); } catch (e) { lanzo = true; } revisar(lanzo, 'que lanzara un error'); }
+      };
+    }
+    var c = comparadores(false); c.not = comparadores(true); return c;
+  }
+
+  var actual = null, prefijo = [];
+  function test(nombre, f) { actual.pruebas.push({ nombre: prefijo.concat(nombre).join(' › '), f: f }); }
+  test.skip = function () {}; test.only = test;
+  window.test = window.it = test; window.expect = expect;
+  window.describe = function (nombre, f) { prefijo.push(nombre); try { f(); } finally { prefijo.pop(); } };
+  window.beforeEach = function (f) { actual.antes.push(f); }; window.afterEach = function (f) { actual.despues.push(f); };
+  window.beforeAll = function (f) { actual.inicio.push(f); }; window.afterAll = function (f) { actual.fin.push(f); };
+
+  async function correr() {
+    linea('$ npx jest', 'orden'); linea('');
+    var total = 0, aprobadas = 0, t0 = performance.now();
+    for (var i = 0; i < PRUEBAS.length; i++) {
+      var archivo = PRUEBAS[i], carga = null, resultados = [];
+      actual = { pruebas: [], antes: [], despues: [], inicio: [], fin: [] };
+      try { requerir('')('./' + archivo); } catch (e) { carga = e; }
+      try { for (var a = 0; a < actual.inicio.length; a++) await actual.inicio[a](); } catch (e) { carga = carga || e; }
+      for (var j = 0; j < actual.pruebas.length; j++) {
+        var p = actual.pruebas[j], t = performance.now(), fallo = null;
+        try { for (var b = 0; b < actual.antes.length; b++) await actual.antes[b](); await p.f(); for (var d = 0; d < actual.despues.length; d++) await actual.despues[d](); } catch (e) { fallo = e; }
+        resultados.push({ nombre: p.nombre, ms: Math.max(1, Math.round(performance.now() - t)), fallo: fallo });
+      }
+      try { for (var f = 0; f < actual.fin.length; f++) await actual.fin[f](); } catch (e) {}
+      var fallidas = resultados.filter(function (r) { return r.fallo; }).length;
+      linea((carga || fallidas ? ' FAIL ' : ' PASS ') + ' ./' + archivo, carga || fallidas ? 'mal fuerte' : 'bien fuerte');
+      if (carga) linea('  ● El archivo no se pudo ejecutar: ' + carga.message, 'mal');
+      resultados.forEach(function (r) { linea('  ' + (r.fallo ? '✕' : '✓') + ' ' + r.nombre + ' (' + r.ms + ' ms)', r.fallo ? 'mal' : 'ok'); if (r.fallo) linea('      ' + r.fallo.message, 'mal'); });
+      linea(''); total += resultados.length; aprobadas += resultados.length - fallidas;
+    }
+    linea('Pruebas:   ' + (total - aprobadas ? (total - aprobadas) + ' fallidas, ' : '') + aprobadas + ' aprobadas, ' + total + ' en total', total - aprobadas ? 'mal fuerte' : 'bien fuerte');
+    linea('Tiempo:    ' + ((performance.now() - t0) / 1000).toFixed(2).replace('.', ',') + ' s', 'tenue');
+    linea('Ejecutado en el navegador con un intérprete compatible con Jest.', 'tenue');
+  }
+  correr();
+})();
+</script>
+</body>
+</html>

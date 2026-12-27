@@ -1,0 +1,142 @@
+{
+ "058370b4887b": {
+  "ok": true
+ },
+ "1649480f153f": {
+  "ok": true
+ },
+ "2c21ce029b2b": {
+  "ok": true
+ },
+ "30c05f2ab9f1": {
+  "ok": true
+ },
+ "35fec2afac04": {
+  "error": "Uncaught Error: Minified React error #130; visit https://reactjs.org/docs/error-decoder.html?invariant=130&args[]=object&args[]= for the full message or use the non-minified dev environment for full e",
+  "ok": false
+ },
+ "36771352bf18": {
+  "error": "Uncaught Error: Minified React error #130; visit https://reactjs.org/docs/error-decoder.html?invariant=130&args[]=object&args[]= for the full message or use the non-minified dev environment for full e",
+  "ok": false
+ },
+ "39991572deb7": {
+  "ok": true
+ },
+ "43ff8b68b42e": {
+  "ok": true
+ },
+ "49160e31093d": {
+  "ok": true
+ },
+ "4a2b0edaff4d": {
+  "ok": true
+ },
+ "4b84442e9b9c": {
+  "error": "Uncaught Error: Minified React error #62; visit https://reactjs.org/docs/error-decoder.html?invariant=62 for the full message or use the non-minified dev environment for full errors and additional hel",
+  "ok": false
+ },
+ "4cd0295d9589": {
+  "ok": true
+ },
+ "52a0e06a2007": {
+  "ok": true
+ },
+ "534fc74ae182": {
+  "ok": true
+ },
+ "5aa13d5946d4": {
+  "ok": true
+ },
+ "74c5e9f31a62": {
+  "ok": true
+ },
+ "76229dbab597": {
+  "ok": true
+ },
+ "78e652d45330": {
+  "ok": true
+ },
+ "7d19b32d0451": {
+  "error": "Uncaught ReferenceError: who is not defined",
+  "ok": false
+ },
+ "7e7338ce1f50": {
+  "ok": true
+ },
+ "89080341cfae": {
+  "ok": true
+ },
+ "894051017ff2": {
+  "ok": true
+ },
+ "9a40337a2dce": {
+  "ok": true
+ },
+ "9b40636953a3": {
+  "ok": true
+ },
+ "9b78aab40c15": {
+  "ok": true
+ },
+ "9bc4bc31914b": {
+  "ok": true
+ },
+ "9f113627e364": {
+  "ok": true
+ },
+ "a4fef8da0660": {
+  "ok": true
+ },
+ "a82cf9ffa671": {
+  "error": "las pruebas no pasan en esta versión",
+  "ok": false
+ },
+ "ada2fb1e8c44": {
+  "ok": true
+ },
+ "b3602a8493fe": {
+  "ok": true
+ },
+ "b6ac3ed1baeb": {
+  "ok": true
+ },
+ "b7b09ccb9941": {
+  "ok": true
+ },
+ "ba75bb3560fb": {
+  "ok": true
+ },
+ "c1672900b0db": {
+  "ok": true
+ },
+ "c66b6a70c43e": {
+  "ok": true
+ },
+ "d7bbacfcedd7": {
+  "ok": true
+ },
+ "d7bc9dfadbea": {
+  "ok": true
+ },
+ "d8cbf5faca40": {
+  "ok": true
+ },
+ "d9f1dff8656a": {
+  "ok": true
+ },
+ "e1bced023f8e": {
+  "ok": true
+ },
+ "ef3cfdbc694c": {
+  "ok": true
+ },
+ "f13bb121a141": {
+  "ok": true
+ },
+ "f188a2897f5f": {
+  "ok": true
+ },
+ "f65ef1ac2f71": {
+  "ok": true
+ }
+}

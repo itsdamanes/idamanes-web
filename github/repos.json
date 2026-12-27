@@ -1,0 +1,316 @@
+{
+ "usuario": "itsdamanes",
+ "leido": "2026-12-15",
+ "repos": [
+  {
+   "name": "PostCardfinal",
+   "created_at": "2023-01-03T17:16:25Z",
+   "pushed_at": "2023-01-03T17:16:26Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/PostCardfinal"
+  },
+  {
+   "name": "Proyecto-postcard",
+   "created_at": "2023-01-03T17:25:34Z",
+   "pushed_at": "2023-01-05T22:38:05Z",
+   "fork": false,
+   "size": 2,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/Proyecto-postcard"
+  },
+  {
+   "name": "Instagram-Feed",
+   "created_at": "2023-01-03T19:20:15Z",
+   "pushed_at": "2023-01-04T01:46:13Z",
+   "fork": false,
+   "size": 1,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/Instagram-Feed"
+  },
+  {
+   "name": "Proyecto-semana1-instagramPost",
+   "created_at": "2023-01-04T02:04:08Z",
+   "pushed_at": "2023-01-05T22:47:09Z",
+   "fork": false,
+   "size": 3,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/Proyecto-semana1-instagramPost"
+  },
+  {
+   "name": "Proyecto-boostrap",
+   "created_at": "2023-01-06T21:47:07Z",
+   "pushed_at": "2023-01-12T23:03:18Z",
+   "fork": false,
+   "size": 18,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/Proyecto-boostrap"
+  },
+  {
+   "name": "the-misspell-chalenge-pt-34-Ignacio",
+   "created_at": "2023-01-09T23:42:34Z",
+   "pushed_at": "2023-01-20T17:10:29Z",
+   "fork": true,
+   "size": 849,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/the-misspell-chalenge-pt-34-Ignacio"
+  },
+  {
+   "name": "exercise-instagram-feed-bootstrap",
+   "created_at": "2023-01-12T17:13:44Z",
+   "pushed_at": "2022-11-15T15:02:10Z",
+   "fork": true,
+   "size": 58981,
+   "default_branch": "master",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/exercise-instagram-feed-bootstrap"
+  },
+  {
+   "name": "About-4Geeks-Academy-misCompetencias",
+   "created_at": "2023-01-20T16:51:40Z",
+   "pushed_at": "2023-06-03T22:27:28Z",
+   "fork": true,
+   "size": 84859,
+   "default_branch": "master",
+   "language": "CSS",
+   "html_url": "https://github.com/itsdamanes/About-4Geeks-Academy-misCompetencias"
+  },
+  {
+   "name": "vanillajs-hello-GeneradorDeExcusas",
+   "created_at": "2023-02-27T23:06:37Z",
+   "pushed_at": "2023-02-14T05:29:18Z",
+   "fork": true,
+   "size": 22717,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/vanillajs-hello-GeneradorDeExcusas"
+  },
+  {
+   "name": "instagram-post-Proyect",
+   "created_at": "2023-05-08T21:25:45Z",
+   "pushed_at": "2023-05-08T21:48:31Z",
+   "fork": false,
+   "size": 1,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/instagram-post-Proyect"
+  },
+  {
+   "name": "boostrap-Proyect",
+   "created_at": "2023-05-08T23:17:10Z",
+   "pushed_at": "2023-05-09T21:56:56Z",
+   "fork": false,
+   "size": 20,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/boostrap-Proyect"
+  },
+  {
+   "name": "Form-proyect",
+   "created_at": "2023-05-09T22:10:27Z",
+   "pushed_at": "2023-05-25T20:50:24Z",
+   "fork": false,
+   "size": 739,
+   "default_branch": "master",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/Form-proyect"
+  },
+  {
+   "name": "Command-line-challenge",
+   "created_at": "2023-05-25T20:09:39Z",
+   "pushed_at": "2023-05-25T21:21:25Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": "HTML",
+   "html_url": "https://github.com/itsdamanes/Command-line-challenge"
+  },
+  {
+   "name": "Command-line-challenge-4geeks",
+   "created_at": "2023-05-28T22:54:31Z",
+   "pushed_at": "2023-06-05T21:54:47Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/Command-line-challenge-4geeks"
+  },
+  {
+   "name": "javascript-beginner-exercises-tutorial",
+   "created_at": "2023-06-08T00:40:00Z",
+   "pushed_at": "2023-05-24T21:32:45Z",
+   "fork": true,
+   "size": 684,
+   "default_branch": "master",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/javascript-beginner-exercises-tutorial"
+  },
+  {
+   "name": "the-misspell-chalenge-pt38",
+   "created_at": "2023-06-08T00:41:55Z",
+   "pushed_at": "2023-06-08T00:58:54Z",
+   "fork": true,
+   "size": 850,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/the-misspell-chalenge-pt38"
+  },
+  {
+   "name": "the-misspell-chalenge",
+   "created_at": "2023-06-08T18:44:46Z",
+   "pushed_at": "2023-06-08T18:45:52Z",
+   "fork": true,
+   "size": 845,
+   "default_branch": "master",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/the-misspell-chalenge"
+  },
+  {
+   "name": "P-excuse-generator",
+   "created_at": "2023-06-15T01:20:50Z",
+   "pushed_at": "2023-06-28T23:14:26Z",
+   "fork": false,
+   "size": 22790,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/P-excuse-generator"
+  },
+  {
+   "name": "Domain-name-generator",
+   "created_at": "2023-06-15T03:24:48Z",
+   "pushed_at": "2023-07-10T22:01:45Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/Domain-name-generator"
+  },
+  {
+   "name": "Condicionale-profileCard-PROYECT",
+   "created_at": "2023-07-10T22:03:23Z",
+   "pushed_at": "2023-07-10T22:07:54Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/Condicionale-profileCard-PROYECT"
+  },
+  {
+   "name": "Testing-Jest-proyect",
+   "created_at": "2023-07-12T22:57:31Z",
+   "pushed_at": "2023-08-08T14:46:07Z",
+   "fork": false,
+   "size": 5360,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/Testing-Jest-proyect"
+  },
+  {
+   "name": "landingPage-with-REACT",
+   "created_at": "2023-07-20T14:28:59Z",
+   "pushed_at": "2023-08-29T00:45:45Z",
+   "fork": false,
+   "size": 1313,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/landingPage-with-REACT"
+  },
+  {
+   "name": "react-page-1",
+   "created_at": "2023-08-03T06:27:12Z",
+   "pushed_at": "2023-08-17T14:27:33Z",
+   "fork": false,
+   "size": 1342,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/react-page-1"
+  },
+  {
+   "name": "Jest-test-Proyect",
+   "created_at": "2023-08-08T14:34:15Z",
+   "pushed_at": "2023-08-08T14:34:53Z",
+   "fork": false,
+   "size": 745,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/Jest-test-Proyect"
+  },
+  {
+   "name": "react-CodigoFacilito-1",
+   "created_at": "2023-08-17T00:13:46Z",
+   "pushed_at": "2023-08-17T00:20:17Z",
+   "fork": false,
+   "size": 174,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/react-CodigoFacilito-1"
+  },
+  {
+   "name": "simpleCounter-proyect",
+   "created_at": "2023-08-23T16:21:32Z",
+   "pushed_at": "2023-09-01T05:50:48Z",
+   "fork": false,
+   "size": 1117,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/simpleCounter-proyect"
+  },
+  {
+   "name": "marketPlace-libros",
+   "created_at": "2023-09-02T22:39:20Z",
+   "pushed_at": "2023-09-02T22:39:21Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/marketPlace-libros"
+  },
+  {
+   "name": "Final-proyect-4geeks",
+   "created_at": "2023-09-06T17:21:48Z",
+   "pushed_at": "2023-09-08T01:54:40Z",
+   "fork": false,
+   "size": 103,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/Final-proyect-4geeks"
+  },
+  {
+   "name": "Taller-1-",
+   "created_at": "2025-03-22T00:49:50Z",
+   "pushed_at": "2025-03-27T16:02:53Z",
+   "fork": false,
+   "size": 4,
+   "default_branch": "main",
+   "language": "Jupyter Notebook",
+   "html_url": "https://github.com/itsdamanes/Taller-1-"
+  },
+  {
+   "name": "Filoso_IA",
+   "created_at": "2026-04-15T18:09:43Z",
+   "pushed_at": "2026-04-21T17:30:30Z",
+   "fork": false,
+   "size": 11,
+   "default_branch": "main",
+   "language": "JavaScript",
+   "html_url": "https://github.com/itsdamanes/Filoso_IA"
+  },
+  {
+   "name": "itsdamanes",
+   "created_at": "2026-11-10T17:08:22Z",
+   "pushed_at": "2026-11-10T17:08:24Z",
+   "fork": false,
+   "size": 0,
+   "default_branch": "main",
+   "language": null,
+   "html_url": "https://github.com/itsdamanes/itsdamanes"
+  }
+ ]
+}

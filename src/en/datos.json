@@ -1,0 +1,644 @@
+{
+ "TEMAS": {
+  "fil": "Philosophy",
+  "des": "Personal development",
+  "lit": "Literature",
+  "cie": "Science and reportage"
+ },
+ "CHARLAS_FECHA": "December 14, 2026",
+ "libros": {
+  "apologia": [
+   "Apology of Socrates"
+  ],
+  "criton": [
+   "Crito"
+  ],
+  "dialogos": [
+   "Dialogues"
+  ],
+  "presocraticos": [
+   "The Presocratics"
+  ],
+  "heraclito": [
+   "Herakleitos and Diogenes"
+  ],
+  "meditaciones": [
+   "Meditations"
+  ],
+  "analectas": [
+   "The Analects and other political and moral treatises",
+   "The Analects"
+  ],
+  "principe": [
+   "The Prince"
+  ],
+  "metafisicas": [
+   "Meditations on First Philosophy"
+  ],
+  "pensamientos": [
+   "Pensées"
+  ],
+  "critica": [
+   "Critique of Pure Reason"
+  ],
+  "manifiesto": [
+   "The Communist Manifesto"
+  ],
+  "viajero": [
+   "The Wanderer and His Shadow"
+  ],
+  "tractatus": [
+   "Tractatus Logico-Philosophicus",
+   "Tractatus"
+  ],
+  "cimas": [
+   "On the Heights of Despair"
+  ],
+  "preocupaciones": [
+   "How to Stop Worrying and Start Living",
+   "How to Stop Worrying"
+  ],
+  "habitos": [
+   "The 7 Habits of Highly Effective People",
+   "The 7 Habits"
+  ],
+  "mananas": [
+   "The Miracle Morning"
+  ],
+  "supere": [
+   "Getting Past No"
+  ],
+  "creer": [
+   "The Power of Believing in Yourself"
+  ],
+  "piense": [
+   "Think and Grow Rich"
+  ],
+  "dinero": [
+   "Money: Master the Game"
+  ],
+  "fundacion": [
+   "Foundation"
+  ],
+  "padres": [
+   "Fathers and Sons"
+  ],
+  "vaso": [
+   "The Glass of Milk"
+  ],
+  "amor": [
+   "Love Is a Dog from Hell"
+  ],
+  "hawking": [
+   "Brief Answers to the Big Questions",
+   "Brief Answers"
+  ],
+  "testigos": [
+   "Last Witnesses"
+  ]
+ },
+ "autores": {
+  "Guy Davenport (traductor)": "Guy Davenport (translator)",
+  "Platón": "Plato",
+  "Marco Aurelio": "Marcus Aurelius",
+  "Confucio": "Confucius",
+  "Nicolás Maquiavelo": "Niccolò Machiavelli",
+  "Varios autores": "Various authors",
+  "Karl Marx y Friedrich Engels": "Karl Marx and Friedrich Engels",
+  "Iván Turguénev": "Ivan Turgenev",
+  "Svetlana Alexiévich": "Svetlana Alexievich"
+ },
+ "etiquetas": {
+  "antigüedad": "antiquity",
+  "grecia": "greece",
+  "sócrates": "socrates",
+  "ética": "ethics",
+  "diálogo": "dialogue",
+  "política": "politics",
+  "metafísica": "metaphysics",
+  "presocráticos": "presocratics",
+  "cosmos": "cosmos",
+  "aforismos": "aphorisms",
+  "cinismo": "cynicism",
+  "roma": "rome",
+  "estoicismo": "stoicism",
+  "serenidad": "serenity",
+  "china": "china",
+  "renacimiento": "renaissance",
+  "italia": "italy",
+  "poder": "power",
+  "modernidad": "modernity",
+  "francia": "france",
+  "razón": "reason",
+  "conocimiento": "knowledge",
+  "fe": "faith",
+  "existencia": "existence",
+  "alemania": "germany",
+  "siglo xix": "19th century",
+  "economía": "economics",
+  "siglo xx": "20th century",
+  "lógica": "logic",
+  "lenguaje": "language",
+  "pesimismo": "pessimism",
+  "nihilismo": "nihilism",
+  "hábitos": "habits",
+  "clásico de autoayuda": "self-help classic",
+  "liderazgo": "leadership",
+  "productividad": "productivity",
+  "rutina": "routine",
+  "negociación": "negotiation",
+  "comunicación": "communication",
+  "mentalidad": "mindset",
+  "confianza": "confidence",
+  "dinero": "money",
+  "inversión": "investing",
+  "ciencia ficción": "science fiction",
+  "futuro": "future",
+  "ciencia": "science",
+  "novela": "novel",
+  "rusia": "russia",
+  "cuento": "short story",
+  "chile": "chile",
+  "realismo": "realism",
+  "poesía": "poetry",
+  "estados unidos": "united states",
+  "divulgación": "popular science",
+  "crónica": "reportage",
+  "guerra": "war",
+  "testimonio": "testimony"
+ },
+ "TRABAJOS": [
+  {
+   "fecha": "2026 – present",
+   "tecnologias": [
+    "RPA",
+    "AI agents",
+    "Computer vision"
+   ],
+   "texto": "I work at a software consultancy that automates processes with RPA, AI agents and computer vision, with a presence in 4 countries."
+  },
+  {
+   "titulo": "This log",
+   "rol": "Design and development",
+   "texto": "The site you're browsing: an interactive shelf, a graph map of my reading network and reviews open to any visitor."
+  },
+  {
+   "titulo": "4Geeks Academy final project",
+   "texto": "A web app in React, the close of a six-month bootcamp.",
+   "enlaceTexto": "View the repository",
+   "rol": "Full Stack Developer bootcamp"
+  },
+  {
+   "rol": "Founder",
+   "tecnologias": [
+    "Digital product"
+   ],
+   "texto": "A technology service that makes it easier to buy perishable food."
+  },
+  {
+   "rol": "Co-founder",
+   "tecnologias": [
+    "Mobile app"
+   ],
+   "texto": "An app to connect events with university students. It was a finalist in an entrepreneurship tournament."
+  }
+ ],
+ "EVENTOS": {
+  "congreso": {
+   "nombre": "“AI and the Future of Work” Conference",
+   "rol": "Organizer",
+   "fecha": "December 1, 2026",
+   "texto": "A conference to talk about how artificial intelligence is changing work. The first edition brought together 5 speakers and about 40 attendees.",
+   "datos": [
+    [
+     "5",
+     "speakers"
+    ],
+    [
+     "40",
+     "attendees, approximately"
+    ],
+    [
+     "March 2027",
+     "second edition, in the works"
+    ]
+   ]
+  },
+  "tedx": {
+   "rol": "Speaker coordinator, as a volunteer",
+   "fecha": "August 6, 2024",
+   "texto": "I coordinated the team that coached 10 of the speakers for six months, and more than 30 people before and during the event.",
+   "datos": [
+    [
+     "10",
+     "speakers coached by my team"
+    ],
+    [
+     "30+",
+     "people coordinated"
+    ],
+    [
+     "6 months",
+     "of preparation"
+    ]
+   ]
+  }
+ },
+ "ver": {
+  "Bitácora de código: mis proyectos en ejecución": "Code log: my projects, running",
+  "Este sitio y el proyecto final de 4Geeks": "This site and the 4Geeks final project",
+  "Robotipy: automatización con RPA": "Robotipy: automation with RPA",
+  "Robotipy: agentes de IA": "Robotipy: AI agents",
+  "Congreso «IA y el Futuro del Trabajo»": "“AI and the Future of Work” Conference",
+  "Robotipy: visión artificial": "Robotipy: computer vision",
+  "Robotipy: Technical Business Manager": "Robotipy: Technical Business Manager",
+  "Fooddam y EventApp, dos emprendimientos": "Fooddam and EventApp, two startups",
+  "TEDxVitacura 2024: coordinación de oradores": "TEDxVitacura 2024: speaker coordination",
+  "TEDxVitacura 2024: entrenar a los oradores": "TEDxVitacura 2024: coaching the speakers",
+  "Congreso «IA y el Futuro del Trabajo» y TEDxVitacura": "“AI and the Future of Work” Conference and TEDxVitacura"
+ },
+ "RAMAS": {
+  "mat": [
+   "Mathematics",
+   "The language for stating a problem precisely before solving it."
+  ],
+  "pro": [
+   "Probability and statistics",
+   "Reasoning and deciding when you don't know exactly what will happen."
+  ],
+  "fis": [
+   "Physical sciences",
+   "How the material world moves, reacts and holds up."
+  ],
+  "ope": [
+   "Operations",
+   "Getting things done well, on time and without waste."
+  ],
+  "sof": [
+   "Software and automation",
+   "Building with code and letting machines do the repetitive work."
+  ],
+  "ia": [
+   "Data and artificial intelligence",
+   "Turning data into decisions and teaching a model to help."
+  ],
+  "eco": [
+   "Economics and finance",
+   "Understanding incentives and putting numbers on a decision."
+  ],
+  "neg": [
+   "Strategy and business",
+   "Choosing where to compete and turning an idea into something that works."
+  ],
+  "per": [
+   "People and communication",
+   "Working with others, leading a group and making yourself understood."
+  ],
+  "des": [
+   "Personal development",
+   "Knowing yourself, getting organized and continuing to learn."
+  ],
+  "fil": [
+   "Philosophy and letters",
+   "The perennial questions and the stories that help think them through."
+  ]
+ },
+ "SABERES": {
+  "calculo": [
+   "Calculus",
+   "Derivatives and integrals: measuring how something changes and how much accumulates."
+  ],
+  "matrices": [
+   "Vectors and matrices",
+   "Systems of equations and linear transformations: the basis of almost all computing with data."
+  ],
+  "varias": [
+   "Functions of several variables",
+   "Gradients and surfaces, for when a result depends on many things at once."
+  ],
+  "dinamicos": [
+   "Dynamic models",
+   "Equations that describe how a system changes over time."
+  ],
+  "optimizar": [
+   "Linear programming",
+   "Finding the best option within what the constraints allow."
+  ],
+  "probabilidad": [
+   "Probability",
+   "Random variables and distributions, for reasoning under uncertainty."
+  ],
+  "estadistica": [
+   "Statistics",
+   "Estimating and testing hypotheses from a sample."
+  ],
+  "estocasticos": [
+   "Random processes",
+   "Queues and Markov chains: systems that evolve by chance."
+  ],
+  "simulacion": [
+   "Process simulation",
+   "Trying out a process on the computer before changing it in reality."
+  ],
+  "movimiento": [
+   "Forces and motion",
+   "Newton's laws, energy and the equilibrium of bodies."
+  ],
+  "electro": [
+   "Electromagnetism",
+   "Charges, fields and electric circuits."
+  ],
+  "quimica": [
+   "Chemistry",
+   "Structure of matter, reactions and balances."
+  ],
+  "materiales": [
+   "Behavior of materials",
+   "Why a material holds, deforms or fails depending on its structure."
+  ],
+  "fluidos": [
+   "Hydraulics and fluids",
+   "Pressure, flow and energy losses in liquids and gases."
+  ],
+  "calor": [
+   "Energy and heat",
+   "How energy turns into heat and work, and what limits that conversion has."
+  ],
+  "laboratorio": [
+   "Experimental method",
+   "Measuring in the lab, estimating the error and backing a conclusion with data."
+  ],
+  "cosmos": [
+   "Cosmology",
+   "The origin of the universe, black holes and the big questions of physics."
+  ],
+  "sistemas": [
+   "Systems thinking",
+   "Seeing an organization as processes that can be measured and improved."
+  ],
+  "calidad": [
+   "Quality and continuous improvement",
+   "Standardizing a process, measuring it and improving it steadily."
+  ],
+  "produccion": [
+   "Production and inventory",
+   "Planning production, capacity and inventories."
+  ],
+  "logistica": [
+   "Logistics and supply",
+   "Moving and storing products from supplier to customer."
+  ],
+  "sustentable": [
+   "Sustainability",
+   "Adding environmental and social impact to the evaluation of a project."
+  ],
+  "programar": [
+   "Programming",
+   "Thinking of a problem as an algorithm and solving it with code."
+  ],
+  "web": [
+   "Web development",
+   "Sites and apps with HTML, CSS, JavaScript and React."
+  ],
+  "digitales": [
+   "Digital tools",
+   "Software and technologies that support engineering work."
+  ],
+  "automatizar": [
+   "Process automation",
+   "Software robots that carry out repetitive tasks from start to finish."
+  ],
+  "gestion-ti": [
+   "Enterprise management systems",
+   "Information systems that integrate the areas of a company."
+  ],
+  "estrategia-ti": [
+   "IT strategy",
+   "Aligning a company's technology with what its business needs."
+  ],
+  "datos": [
+   "Data science",
+   "Exploring, cleaning and visualizing data to answer a question."
+  ],
+  "visualizar": [
+   "Data visualization",
+   "Telling with charts what the data says."
+  ],
+  "aprendizaje": [
+   "Machine learning",
+   "Models that learn from examples to predict or classify."
+  ],
+  "escala": [
+   "Data at scale",
+   "Processing volumes of data that no longer fit in a spreadsheet or on a single computer."
+  ],
+  "tableros": [
+   "Business analytics",
+   "Turning a company's data into indicators and dashboards for decisions."
+  ],
+  "agentes": [
+   "AI agents",
+   "Assistants that reason about a task and use tools to complete it."
+  ],
+  "vision": [
+   "Computer vision",
+   "Models that interpret what appears in images and video."
+  ],
+  "economia": [
+   "Economics",
+   "Scarcity, incentives and how markets coordinate."
+  ],
+  "mercados": [
+   "Markets and prices",
+   "How consumers and firms decide, and what happens to prices when they compete."
+  ],
+  "costos": [
+   "Costs and accounting",
+   "Recording what comes in and what goes out, and knowing what it really costs to produce something."
+  ],
+  "inversiones": [
+   "Investment appraisal",
+   "Time value of money, NPV and IRR to compare alternatives."
+  ],
+  "finanzas": [
+   "Corporate finance",
+   "Reading financial statements and deciding how to fund and use capital."
+  ],
+  "proyectos": [
+   "Investment projects",
+   "Framing a complete project and deciding whether it's worth doing."
+  ],
+  "indicadores": [
+   "Management indicators",
+   "Measuring whether an organization is moving toward its goals and correcting in time."
+  ],
+  "estrategia": [
+   "Strategy",
+   "Reading the environment and choosing where and how to compete."
+  ],
+  "marketing": [
+   "Marketing",
+   "Segmenting, positioning and building a value proposition."
+  ],
+  "ventas": [
+   "Sales",
+   "Understanding a customer's problem and showing how technology solves it."
+  ],
+  "negocios": [
+   "Innovation and new ventures",
+   "Taking an idea to a business model and testing it with customers."
+  ],
+  "equipo": [
+   "Teamwork",
+   "Sharing out roles, reaching agreements and delivering with other people."
+  ],
+  "liderazgo": [
+   "Leadership",
+   "Leading a group toward a goal, starting with knowing yourself."
+  ],
+  "negociar": [
+   "Negotiation",
+   "Preparing a difficult conversation and looking for agreements that work for both sides."
+  ],
+  "oratoria": [
+   "Public speaking",
+   "Organizing an idea and saying it in front of an audience."
+  ],
+  "eventos": [
+   "Event organization",
+   "Putting together a program, coordinating teams and making a gathering happen."
+  ],
+  "gestion-personas": [
+   "People management",
+   "Attracting, developing and retaining the people who make an organization work."
+  ],
+  "ingles": [
+   "Professional English",
+   "Reading, writing and talking in English, including technical and business settings."
+  ],
+  "propio": [
+   "Self-knowledge",
+   "Recognizing your own strengths and limits to decide better."
+  ],
+  "aprender": [
+   "Learning how to learn",
+   "Methods for studying and mastering a new subject on your own."
+  ],
+  "rutinas": [
+   "Habits and productivity",
+   "Routines and priorities to make progress every day on what matters."
+  ],
+  "mentalidad": [
+   "Mindset and confidence",
+   "Handling worry and keeping confidence when something is hard."
+  ],
+  "dinero-propio": [
+   "Personal finance",
+   "Saving, investing and sorting out your relationship with money."
+  ],
+  "antigua": [
+   "Ancient philosophy",
+   "From the Presocratics and Plato to the Stoics and Confucius: the first questions about how to live and what is true."
+  ],
+  "moderna": [
+   "Modern philosophy",
+   "Descartes, Pascal and Kant: what we can know and with what certainty."
+  ],
+  "contemporanea": [
+   "Contemporary thought",
+   "Nietzsche, Wittgenstein and Cioran: language, meaning and their limits."
+  ],
+  "politica": [
+   "Political philosophy",
+   "Power, the state and the ideas that have organized societies."
+  ],
+  "etica": [
+   "Ethics and morals",
+   "Deciding well when what's right and what's convenient don't coincide."
+  ],
+  "cultura": [
+   "People and culture",
+   "Understanding people and their cultures before designing for them."
+  ],
+  "narrativa": [
+   "Fiction",
+   "Novels and short stories, from science fiction to the Russian and Chilean classics."
+  ],
+  "poesia": [
+   "Poetry",
+   "Saying a lot in a few words."
+  ],
+  "cronica": [
+   "Reportage and history",
+   "History told by those who lived it."
+  ]
+ },
+ "codigo": {
+  "Proyecto-postcard": [
+   "Postcard",
+   "A postcard with room for the message and the mailing details, laid out with HTML and CSS."
+  ],
+  "Instagram-Feed": [
+   "Instagram feed",
+   "An Instagram feed with three posts, in HTML and CSS."
+  ],
+  "Proyecto-semana1-instagramPost": [
+   "Instagram post",
+   "An Instagram post with header, photo and icons, in HTML and CSS."
+  ],
+  "Proyecto-boostrap": [
+   "Instagram profile with Bootstrap",
+   "An Instagram profile with a navigation bar, photo grid and cards, built with Bootstrap."
+  ],
+  "instagram-post-Proyect": [
+   "Instagram post, second version",
+   "The Instagram post exercise, redone from scratch four months later."
+  ],
+  "boostrap-Proyect": [
+   "Profile with Bootstrap, second version",
+   "The Instagram profile with Bootstrap, redone from scratch four months later."
+  ],
+  "Form-proyect": [
+   "Payment form",
+   "A payment form with card details, amount, address and message, made with Bootstrap."
+  ],
+  "P-excuse-generator": [
+   "Excuse generator",
+   "Builds a random excuse by combining four word lists, in JavaScript."
+  ],
+  "Domain-name-generator": [
+   "Domain name generator",
+   "Three nested loops combine words and print every possible domain to the console."
+  ],
+  "react-page-1": [
+   "One Page Wonder in React",
+   "A single-page landing with alternating sections, built with React components and Bootstrap."
+  ],
+  "Testing-Jest-proyect": [
+   "Currency converter with tests",
+   "Functions that convert euros to dollars, yen and pounds, with their unit tests in Jest."
+  ],
+  "landingPage-with-REACT": [
+   "Landing page with React",
+   "A landing page with navigation bar, header, cards and footer, split into React components."
+  ],
+  "Final-proyect-4geeks": [
+   "4Geeks final project",
+   "Two views of a book marketplace built in React: a book's detail page and the support page."
+  ],
+  "Taller-1-": [
+   "Python workshop: habits survey",
+   "A notebook that generates a fictional 50-answer survey and reads it from a file."
+  ],
+  "Filoso_IA": [
+   "FilosoIA",
+   "An editorial front page about philosophy and artificial intelligence, with articles and comments saved in the browser."
+  ]
+ },
+ "demos": {
+  "Aplicación": "App",
+  "Pruebas": "Tests",
+  "Soporte": "Support",
+  "Detalle de libro": "Book detail"
+ }
+}
