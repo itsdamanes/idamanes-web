@@ -1,7 +1,7 @@
 // Arma el sitio en español y en inglés, de dos formas:
 //   publicar/        lo que se sube a Vercel: una página por dirección, con estilos, librerías y datos en archivos aparte
 //   vista-previa/    el sitio entero en un solo archivo por idioma, para abrirlo con doble clic (navega con #)
-// Uso: npm run build   (toma el código del currículum de codigo-cv.txt)
+// Uso: npm run build   (toma el código del currículum de codigo-cv.txt; si no están ni el código ni el currículum, conserva el que ya está cifrado)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -12,10 +12,13 @@ import * as esbuild from 'esbuild';
 const raiz = path.dirname(new URL(import.meta.url).pathname);
 const leer = (...p) => fs.readFileSync(path.join(raiz, ...p), 'utf8');
 // El código del currículum vive en codigo-cv.txt (fuera de git). También sirve la variable CODIGO_CV.
+// En una copia recién bajada de git no están ni el código ni src/cv-privado.json: ahí se conserva el currículum ya cifrado de publicar/datos/.
 const archivoCodigo = path.join(raiz, 'codigo-cv.txt');
 const codigo = (process.env.CODIGO_CV || (fs.existsSync(archivoCodigo) ? fs.readFileSync(archivoCodigo, 'utf8') : '')).normalize('NFC').trim().toLowerCase();
-if (!codigo) { console.error('Falta el código del currículum: escríbelo en codigo-cv.txt (una sola línea).'); process.exit(1); }
-if (codigo.length < 12) console.warn('Aviso: el código tiene menos de 12 caracteres. Uno más largo (por ejemplo, cuatro palabras al azar) protege mejor el currículum.');
+const hayCv = fs.existsSync(path.join(raiz, 'src', 'cv-privado.json')), conservarCv = !codigo && !hayCv;
+if (!codigo && hayCv) { console.error('Falta el código del currículum: escríbelo en codigo-cv.txt (una sola línea).'); process.exit(1); }
+if (codigo && !hayCv) { console.error('Falta el currículum sin cifrar (src/cv-privado.json): sin él no se puede cifrar con el código de codigo-cv.txt.'); process.exit(1); }
+if (codigo && codigo.length < 12) console.warn('Aviso: el código tiene menos de 12 caracteres. Uno más largo (por ejemplo, cuatro palabras al azar) protege mejor el currículum.');
 
 // ── Iconos de Lucide (ISC), incrustados como SVG ──
 function svgIcono(nombre) {
@@ -53,7 +56,8 @@ const ICONOS = Object.fromEntries(enJs.map((n) => [n, svgIcono(n)]));
 }
 
 // ── Datos por idioma: el español es la fuente; el inglés sale de src/en/datos.json ──
-const D = new Function(datos + '; return { DOMINIOS, TEMAS, LIBROS, ENTRADAS, TRABAJOS, EVENTOS, CHARLAS_FECHA, CHARLAS, RAIZ_SABER, RAMAS, SABERES };')();
+const D = new Function(datos + '; return { DOMINIOS, TEMAS, LIBROS, ENTRADAS, TRABAJOS, EVENTOS, CHARLAS_FECHA, CHARLAS, RAIZ_SABER, RAMAS, SABERES, CORREO, DESTACADOS };')();
+if (D.CORREO && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.CORREO)) { console.error('Revisa CORREO en src/datos.js: «' + D.CORREO + '» no parece una dirección de correo. Si no quieres mostrar una, déjalo vacío (\'\').'); process.exit(1); }
 const EN = { datos: JSON.parse(leer('src', 'en', 'datos.json')), interfaz: JSON.parse(leer('src', 'en', 'interfaz.json')), plantilla: JSON.parse(leer('src', 'en', 'plantilla.json')) };
 const faltas = [];
 function datosEn() {
@@ -84,15 +88,25 @@ function cifrar(objeto) {
   const cifrado = Buffer.concat([cifra.update(Buffer.from(JSON.stringify(objeto), 'utf8')), cifra.final(), cifra.getAuthTag()]);
   return { sal: sal.toString('base64'), iv: iv.toString('base64'), datos: cifrado.toString('base64'), vueltas };
 }
-const cvClaro = { es: JSON.parse(leer('src', 'cv-privado.json')) };
-cvClaro.en = fs.existsSync(path.join(raiz, 'src', 'cv-privado.en.json')) ? JSON.parse(leer('src', 'cv-privado.en.json')) : cvClaro.es;
-const CV = { es: cifrar(cvClaro.es), en: cifrar(cvClaro.en) };
+const cvClaro = {}, CV = {};
+if (conservarCv) for (const idioma of ['es', 'en']) {          // se lee ahora porque más abajo publicar/datos/ se borra y se vuelve a escribir
+  try { CV[idioma] = JSON.parse(leer('publicar', 'datos', 'cv.' + idioma + '.json')); } catch (e) { CV[idioma] = null; }
+  if (!CV[idioma] || !['sal', 'iv', 'datos', 'vueltas'].every((k) => CV[idioma][k])) { console.error('No están codigo-cv.txt ni src/cv-privado.json, y tampoco hay un currículum cifrado que conservar en publicar/datos/cv.' + idioma + '.json.'); process.exit(1); }
+} else {
+  cvClaro.es = JSON.parse(leer('src', 'cv-privado.json'));
+  cvClaro.en = fs.existsSync(path.join(raiz, 'src', 'cv-privado.en.json')) ? JSON.parse(leer('src', 'cv-privado.en.json')) : cvClaro.es;
+  CV.es = cifrar(cvClaro.es); CV.en = cifrar(cvClaro.en);
+}
 
 // ── Proyectos de GitHub (los prepara "npm run github") ──
 const hayCodigo = fs.existsSync(path.join(raiz, 'src', 'codigo.json'));
 const { blobs, ...indiceEs } = hayCodigo ? JSON.parse(leer('src', 'codigo.json')) : { blobs: [], proyectos: [] };
+{ const faltan = hayCodigo ? D.DESTACADOS.filter((id) => !indiceEs.proyectos.some((p) => p.id === id)) : []; if (faltan.length) { console.error('Revisa DESTACADOS en src/datos.js: no hay un proyecto llamado ' + faltan.join(' ni ') + ' en src/codigo.json.'); process.exit(1); } }
+const miniatura = path.join(raiz, 'publicar', 'miniaturas', (D.DESTACADOS[0] || '-') + '.webp'), hayMiniatura = hayCodigo && fs.existsSync(miniatura);          // la imagen del primer proyecto destacado
 const indice = { es: indiceEs, en: JSON.parse(JSON.stringify(indiceEs)) };
 indice.en.proyectos.forEach((p) => { const x = EN.datos.codigo[p.id]; if (x) { p.titulo = x[0]; p.resumen = x[1]; } p.versiones.forEach((v) => v.demos.forEach((dm) => { dm.nombre = EN.datos.demos[dm.nombre] || dm.nombre; })); });
+// El índice con la dirección de la miniatura: un archivo en el sitio publicado y la imagen incrustada en la vista previa
+const conMiniatura = (idioma, url) => hayMiniatura ? { ...indice[idioma], proyectos: indice[idioma].proyectos.map((p) => (p.id === D.DESTACADOS[0] ? { ...p, miniatura: url } : p)) } : indice[idioma];
 const ARNES = hayCodigo ? leer('src', 'arnes.js') : '';
 
 // ── Piezas comunes ──
@@ -106,8 +120,8 @@ const arnes = { es: ARNES, en: Object.entries(EN.interfaz.arnes || {}).reduce((t
 const propio = (idioma, extra) => `/* Iconos: Lucide ${version('lucide-static')} · lucide.dev · licencia ISC */\nconst ICONOS = ${JSON.stringify(ICONOS)};\nconst ARNES = ${JSON.stringify(arnes[idioma])};\n${extra}\n${datosJs[idioma]}\n${appJs[idioma]}\n`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const TXT = {
-  es: { sitio: 'El sitio de Ignacio Damanes: ingeniería, literatura y eventos. El código de mis proyectos en ejecución, un estante de lecturas con reseñas abiertas y un árbol con lo que sé y me gusta saber.', local: 'es_CL', alt: 'Ignacio Damanes. Tres entradas: Ingeniería, Literatura y Eventos.' },
-  en: { sitio: "Ignacio Damanes's site: engineering, reading and events. The code of my projects running live, a shelf of books with open reviews and a tree of what I know and like to learn.", local: 'en_US', alt: 'Ignacio Damanes. Three doors: Engineering, Reading and Events.' }
+  es: { sitio: 'Technical Business Manager en Robotipy: automatización y agentes de IA. En este sitio están mis proyectos en ejecución, mi biblioteca y un árbol con lo que sé y me gusta saber.', local: 'es_CL', alt: 'Ignacio Damanes. Tres entradas: Ingeniería, Literatura y Eventos.' },
+  en: { sitio: 'Technical Business Manager at Robotipy: automation and AI agents. This site has my projects running live, my library and a tree of what I know and like to learn.', local: 'en_US', alt: 'Ignacio Damanes. Three doors: Engineering, Reading and Events.' }
 };
 
 // ── Direcciones: las mismas reglas que src/app.js ──
@@ -132,6 +146,8 @@ function paginas(idioma) {
   indice[idioma].proyectos.forEach((x) => p('codigo/' + x.id, x.titulo + (en ? ' · Code log' : ' · Bitácora de código'), x.resumen, 'ingenieria'));
   return L;
 }
+// Quién es, en el formato que leen los buscadores (schema.org): el cargo sale del primer trabajo de TRABAJOS
+const persona = (idioma) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Ignacio Damanes', url: SITIO + '/', jobTitle: DATOS[idioma].TRABAJOS[0].rol, worksFor: { '@type': 'Organization', name: DATOS[idioma].TRABAJOS[0].titulo }, sameAs: ['https://www.linkedin.com/in/idamanes', 'https://github.com/' + (indiceEs.usuario || 'itsdamanes')] }).replace(/</g, '\\u003c');
 const imagenOg = (idioma, nombre) => { for (const c of ['og/' + idioma + '/' + nombre + '.png', 'og/' + idioma + '/' + nombre.replace(/^libro-.*/, 'literatura') + '.png', 'og/idamanes.png']) if (fs.existsSync(path.join(raiz, 'publicar', c))) return c; return 'og/idamanes.png'; };
 function cabeza(idioma, pg, suelto) {
   const titulo = pg.ruta ? pg.titulo + ' · Ignacio Damanes' : pg.titulo, url = SITIO + direccion(pg.ruta, idioma), otro = idioma === 'en' ? 'es' : 'en', r = suelto ? '' : '/';
@@ -139,7 +155,7 @@ function cabeza(idioma, pg, suelto) {
     `<link rel="alternate" hreflang="${idioma}" href="${url}">`, `<link rel="alternate" hreflang="${otro}" href="${SITIO + direccion(pg.ruta, otro)}">`, `<link rel="alternate" hreflang="x-default" href="${SITIO + direccion(pg.ruta, 'es')}">`,
     `<link rel="icon" href="${r}favicon.ico" sizes="32x32">`, `<link rel="icon" href="${suelto ? favicon : '/favicon.svg'}" type="image/svg+xml">`, `<link rel="apple-touch-icon" href="${r}apple-touch-icon.png">`,
     '<meta property="og:type" content="website">', `<meta property="og:locale" content="${TXT[idioma].local}">`, '<meta property="og:site_name" content="Ignacio Damanes">', `<meta property="og:title" content="${esc(titulo)}">`, `<meta property="og:description" content="${esc(pg.texto)}">`,
-    `<meta property="og:url" content="${url}">`, `<meta property="og:image" content="${SITIO}/${imagenOg(idioma, pg.imagen)}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(pg.ruta ? titulo : TXT[idioma].alt)}">`, '<meta name="twitter:card" content="summary_large_image">'].join('\n');
+    `<meta property="og:url" content="${url}">`, `<meta property="og:image" content="${SITIO}/${imagenOg(idioma, pg.imagen)}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(pg.ruta ? titulo : TXT[idioma].alt)}">`, '<meta name="twitter:card" content="summary_large_image">'].concat(pg.ruta || pg.perdida ? [] : `<script type="application/ld+json">${persona(idioma)}</script>`).join('\n');
 }
 const armar = (idioma, pg, o) => plantillaDe[idioma].replace('{{idioma}}', idioma).replace('{{atributos}}', o.atributos || '').replace('{{otra}}', esc(o.otra)).replaceAll('{{otro}}', idioma === 'en' ? 'es' : 'en')
   .replace('<!--CABEZA-->', () => cabeza(idioma, pg, o.suelto)).replace('<!--FUENTES-->', () => o.fuentes).replace('<!--CSS-->', () => o.css).replace('<!--CODIGO-->', () => o.codigo || '').replace('<!--JS-->', () => o.js);
@@ -153,7 +169,7 @@ fs.mkdirSync(path.join(raiz, 'vista-previa'), { recursive: true });
 for (const idioma of ['es', 'en']) {
   const otro = idioma === 'en' ? 'es' : 'en';
   const html = armar(idioma, paginas(idioma)[0], { suelto: true, otra: ARCHIVO[otro], fuentes: GOOGLE, css: '<style>\n' + CSS + '</style>',
-    codigo: hayCodigo ? `<script type="application/json" id="codigo-indice">${JSON.stringify(indice[idioma]).replace(/</g, '\\u003c')}</script>\n<script type="text/plain" id="codigo-textos">${textosGz}</script>` : '',
+    codigo: hayCodigo ? `<script type="application/json" id="codigo-indice">${JSON.stringify(conMiniatura(idioma, hayMiniatura && 'data:image/webp;base64,' + fs.readFileSync(miniatura, 'base64'))).replace(/</g, '\\u003c')}</script>\n<script type="text/plain" id="codigo-textos">${textosGz}</script>` : '',
     js: `<script>${seguro(GSAP)}</script>\n<script>${seguro(GRAFO)}</script>\n<script>\n${seguro(propio(idioma, 'const CV_CIFRADO = ' + JSON.stringify(CV[idioma]) + ';\nconst OTRO_ARCHIVO = ' + JSON.stringify(ARCHIVO[otro]) + ';'))}</script>` });
   fs.writeFileSync(path.join(raiz, 'vista-previa', ARCHIVO[idioma]), html); escritos.push(path.join(raiz, 'vista-previa', ARCHIVO[idioma]));
 }
@@ -182,23 +198,31 @@ let total = 0; const mapa = [];
 for (const idioma of ['es', 'en']) {
   const otro = idioma === 'en' ? 'es' : 'en';
   guardar('datos/cv.' + idioma + '.json', JSON.stringify(CV[idioma]));
-  const urlApp = conHuella('app.' + idioma, 'js', compacto(propio(idioma, 'const PARTES = ' + JSON.stringify({ grafo: urlGrafo, textos: urlTextos, cv: '/datos/cv.' + idioma + '.json' }) + ';\nconst CODIGO_INDICE = ' + JSON.stringify(indice[idioma]) + ';'), 'js'));
+  const urlApp = conHuella('app.' + idioma, 'js', compacto(propio(idioma, 'const PARTES = ' + JSON.stringify({ grafo: urlGrafo, textos: urlTextos, cv: '/datos/cv.' + idioma + '.json' }) + ';\nconst CODIGO_INDICE = ' + JSON.stringify(conMiniatura(idioma, '/miniaturas/' + D.DESTACADOS[0] + '.webp')) + ';'), 'js'));
   const o = (pg, atributos) => ({ atributos: ' data-rutas' + (atributos || ''), otra: direccion(pg.ruta, otro), fuentes: precarga + '<link rel="preconnect" href="https://covers.openlibrary.org">\n<link rel="stylesheet" href="' + urlCss + '">', css: '', js: `<script defer src="${urlGsap}"></script>\n<script defer src="${urlApp}"></script>` });
   for (const pg of paginas(idioma)) {
     const d = direccion(pg.ruta, idioma).slice(1);
     guardar(d === '' ? 'index.html' : d === 'en' ? 'en/index.html' : d + '.html', armar(idioma, pg, o(pg))); total++;
     mapa.push(`<url><loc>${SITIO}${direccion(pg.ruta, idioma)}</loc><xhtml:link rel="alternate" hreflang="es" href="${SITIO}${direccion(pg.ruta, 'es')}"/><xhtml:link rel="alternate" hreflang="en" href="${SITIO}${direccion(pg.ruta, 'en')}"/></url>`);
   }
-  if (idioma === 'es') guardar('404.html', armar('es', { ruta: '', titulo: 'Esa página no existe', texto: 'Esa página no existe.', imagen: 'portada' }, o({ ruta: '' }, ' data-perdida')).replace('<title>Esa página no existe</title>', '<title>Esa página no existe · Ignacio Damanes</title>\n<meta name="robots" content="noindex">'));
+  if (idioma === 'es') guardar('404.html', armar('es', { ruta: '', perdida: true, titulo: 'Esa página no existe', texto: 'Esa página no existe.', imagen: 'portada' }, o({ ruta: '' }, ' data-perdida')).replace('<title>Esa página no existe</title>', '<title>Esa página no existe · Ignacio Damanes</title>\n<meta name="robots" content="noindex">'));
 }
+// ── Reseñas: la función que las guarda (con el controlador de Neon incluido) y el panel para moderarlas, en /moderar ──
+const empaquetar = async (entrada, opciones) => (await esbuild.build({ entryPoints: [path.join(raiz, 'src', ...entrada)], bundle: true, write: false, legalComments: 'inline', logLevel: 'error', ...opciones })).outputFiles[0].text;
+const [apiResenas, panel] = await Promise.all([
+  empaquetar(['api', 'resenas.js'], { platform: 'node', format: 'esm', target: 'node20', minifySyntax: true, minifyWhitespace: true, define: { LIBROS_DEL_SITIO: JSON.stringify(Object.fromEntries(D.LIBROS.map((l) => [l.id, l.titulo]))), DOMINIO_DEL_SITIO: JSON.stringify(dominio) } }),
+  empaquetar(['moderar.jsx'], { platform: 'browser', format: 'iife', target: 'es2020', minify: true, jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' } })
+]);
+guardar('api/resenas.mjs', '// Lo genera "npm run build" a partir de src/api/resenas.js: los cambios se hacen allá.\n' + apiResenas);
+guardar('moderar.html', leer('src', 'moderar.html').replace('{{estilos}}', urlCss).replace('{{guion}}', conHuella('moderar', 'js', panel)));
 guardar('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + mapa.join('\n') + '\n</urlset>\n');
 guardar('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + SITIO + '/sitemap.xml\n');
 
 // ── El texto del currículum no debe aparecer en claro en ningún archivo generado ──
 const publico = [plantilla, datos, app, JSON.stringify(indiceEs), JSON.stringify(EN)].join('\n');
 const privados = []; (function juntar(v) { if (typeof v === 'string') { if (v.length > 11 && !publico.includes(v)) privados.push(v); } else if (v && typeof v === 'object') Object.values(v).forEach(juntar); })([cvClaro.es, cvClaro.en]);
-const conFuga = escritos.filter((f) => /\.(html|js|json|css|xml|txt)$/.test(f)).filter((f) => { const t = fs.readFileSync(f, 'utf8'); return privados.some((s) => t.includes(s) || t.includes(JSON.stringify(s).slice(1, -1))); });
+const conFuga = escritos.filter((f) => /\.(html|m?js|json|css|xml|txt)$/.test(f)).filter((f) => { const t = fs.readFileSync(f, 'utf8'); return privados.some((s) => t.includes(s) || t.includes(JSON.stringify(s).slice(1, -1))); });
 if (conFuga.length) { escritos.forEach((f) => fs.rmSync(f, { force: true })); console.error('No se guardó el sitio: había datos del currículum a la vista en ' + conFuga.length + ' archivo(s).'); process.exit(1); }
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 console.log('publicar/: ' + total + ' páginas en 2 idiomas | página: ' + kb(pub('index.html')) + ' | estilos: ' + kb(pub(urlCss.slice(1))) + ' | librería de animación: ' + kb(pub(urlGsap.slice(1))) + ' | grafo (solo en el mapa): ' + kb(pub(urlGrafo.slice(1))) + (urlTextos ? ' | código (solo en la bitácora): ' + kb(pub(urlTextos.slice(1))) : ''));
-console.log('vista-previa/: ' + ARCHIVO.es + ' ' + kb(path.join(raiz, 'vista-previa', ARCHIVO.es)) + ' y ' + ARCHIVO.en + ' | dominio: ' + dominio + ' | datos privados revisados: ' + privados.length + ' · a la vista: ninguno');
+console.log('vista-previa/: ' + ARCHIVO.es + ' ' + kb(path.join(raiz, 'vista-previa', ARCHIVO.es)) + ' y ' + ARCHIVO.en + ' | dominio: ' + dominio + ' | ' + (conservarCv ? 'currículum: se conservó el que ya estaba cifrado' : 'datos privados revisados: ' + privados.length + ' · a la vista: ninguno'));

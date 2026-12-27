@@ -26,7 +26,7 @@ function seccion(ruta) {
   if (ruta.startsWith('/codigo/')) return 'un proyecto de código (' + ruta.slice(8) + ')';
   return ruta;
 }
-function canales(titulo, mensaje, enlace) {
+export function canales(titulo, mensaje, enlace) {          // también la usa src/api/resenas.js
   const env = process.env, envios = [];
   const enviar = (url, cuerpo) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo), signal: AbortSignal.timeout(4000) });
   if (env.NTFY_TEMA) envios.push(enviar((env.NTFY_SERVIDOR || 'https://ntfy.sh').replace(/\/+$/, '') + '/', { topic: env.NTFY_TEMA, title: titulo, message: mensaje, tags: ['eyes'], click: enlace }));

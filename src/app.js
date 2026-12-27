@@ -59,18 +59,37 @@ function miles(n) { return n.toLocaleString(LOCAL); }
 function estrellasTexto(n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
 function enLista(palabras) { return palabras.length < 2 ? palabras.join('') : palabras.slice(0, -1).join(', ') + ' y ' + palabras[palabras.length - 1]; }
 
-/* ═══════════ Reseñas de visitantes (se guardan en este navegador) ═══════════ */
-const CLAVE = 'idamanes-resenas-v1';
-let memoria = {};
-function leer() { try { const d = JSON.parse(localStorage.getItem(CLAVE) || '{}'); return (d && typeof d === 'object') ? d : {}; } catch (e) { return memoria; } }
-function guardar(d) { memoria = d; try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) { /* sin almacenamiento: queda en memoria */ } }
-
-const estado = { filtro: 'todos', etiqueta: null, busca: '', orden: 'tema', ordenEstante: 'tema', nota: 0, libro: null, resenas: leer() };
+const estado = { filtro: 'todos', etiqueta: null, busca: '', orden: 'tema', ordenEstante: 'tema', nota: 0, libro: null, todos: false, resenas: {} };
 const PORID = {};
 LIBROS.forEach((l, i) => { PORID[l.id] = l; l.i = i; });
 function resenasDe(id) { const r = estado.resenas[id]; return Array.isArray(r) ? r : []; }
 function mediaNum(lista) { const con = lista.filter((x) => x.nota > 0); return con.length ? con.reduce((s, x) => s + x.nota, 0) / con.length : 0; }
 function mediaTexto(lista) { const m = mediaNum(lista); return m ? (IDIOMA === 'en' ? m.toFixed(1) : m.toFixed(1).replace('.', ',')) : ''; }
+
+/* ═══════════ Reseñas de visitantes: las guarda /api/resenas y se ven cuando Ignacio las aprueba (en /moderar) ═══════════
+   situacion: 'cargando', 'listas', 'caidas' (no respondieron) o 'apagadas' (en el archivo suelto, o si el sitio no tiene
+   base de datos: ahí no se ofrece dejar una reseña que nadie leería). */
+const Resenas = (function () {
+  let situacion = EN_RUTAS ? 'cargando' : 'apagadas', pedida = false;
+  async function cargar() {
+    if (pedida || situacion === 'apagadas') return; pedida = true;
+    try {
+      const r = await fetch('/api/resenas'), d = await r.json().catch(() => ({}));
+      if (r.ok && d.libros) { estado.resenas = d.libros; situacion = 'listas'; }
+      else situacion = r.status === 404 || d.error === 'sin-base' ? 'apagadas' : 'caidas';
+    } catch (e) { situacion = 'caidas'; }
+    if (situacion === 'caidas') pedida = false;          // se vuelve a intentar en la visita siguiente
+    pintarResumen(); pintarOrden(); if (hay()) pintarRejilla(false); if (estado.libro) pintarOpiniones(PORID[estado.libro]);
+  }
+  async function enviar(resena) {          // '' si llegó; si no, por qué
+    try {
+      const r = await fetch('/api/resenas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(resena) });
+      return r.ok ? '' : r.status === 429 ? 'espera' : 'falla';
+    } catch (e) { return 'falla'; }
+  }
+  const hay = () => LIBROS.some((l) => resenasDe(l.id).length);
+  return { cargar, enviar, hay, situacion: () => situacion };
+})();
 
 /* ═══════════ La red: enlaces por autor y etiquetas compartidas ═══════════ */
 const ARISTAS = [];
@@ -126,7 +145,7 @@ function tapa(l, grande, conAlt) {
   return d;
 }
 function muestra(tema) { return crear('span', 'muestra t-' + tema); }
-function notaTexto(id) { const r = resenasDe(id); const m = mediaTexto(r); return r.length ? (m ? '★ ' + m + ', ' : '') + plural(r.length, 'reseña', 'reseñas') : 'Sin reseñas todavía'; }
+function notaTexto(id) { const r = resenasDe(id); const m = mediaTexto(r); return r.length ? (m ? '★ ' + m + ', ' : '') + plural(r.length, 'reseña', 'reseñas') : ''; }
 
 /* ═══════════ Transición compartida: del lomo o la tapa a la página del libro ═══════════ */
 let flipEstado = null;
@@ -138,7 +157,7 @@ function fichaLibro(l, pie) {
   const a = crear('a', 'ficha-libro'); a.href = '#/libro/' + l.id;
   const t = tapa(l); a.appendChild(t);
   a.appendChild(crear('span', 'fl-titulo', l.titulo)); a.appendChild(crear('span', 'fl-autor', l.autor));
-  a.appendChild(crear('span', 'fl-nota', pie || notaTexto(l.id)));
+  const nota = pie || notaTexto(l.id); if (nota) a.appendChild(crear('span', 'fl-nota', nota));
   a.addEventListener('click', () => recordarOrigen(t, l.id));
   return a;
 }
@@ -146,7 +165,7 @@ function fichaLibro(l, pie) {
 /* ═══════════ Globo de los lomos ═══════════ */
 function mostrarGlobo(el, l) {
   const g = $('globo'); g.textContent = '';
-  g.appendChild(crear('b', null, l.titulo)); g.appendChild(document.createTextNode(l.autor + '. ' + TEMAS[l.tema] + '. ' + notaTexto(l.id) + '.'));
+  g.appendChild(crear('b', null, l.titulo)); g.appendChild(document.createTextNode([l.autor, TEMAS[l.tema], notaTexto(l.id)].filter(Boolean).join('. ') + '.'));
   g.hidden = false;
   const r = el.getBoundingClientRect(); const mitad = g.offsetWidth / 2;
   g.style.left = Math.min(window.innerWidth - mitad - 8, Math.max(mitad + 8, r.left + r.width / 2)) + 'px';
@@ -158,7 +177,7 @@ function ocultarGlobo() { $('globo').hidden = true; }
 function pintarResumen() {
   const todas = LIBROS.reduce((s, l) => s + resenasDe(l.id).length, 0);
   $('lit-resumen').textContent = LIBROS.length + ' libros en ' + Object.keys(TEMAS).length + ' temas, unidos por ' + ARISTAS.length + ' conexiones' +
-    (todas ? ' y ' + plural(todas, 'reseña de visitantes', 'reseñas de visitantes') : '') + '. Recorre el estante, vuela por el mapa o deja tu opinión en cualquier libro.';
+    (todas ? ' y ' + plural(todas, 'reseña de visitantes', 'reseñas de visitantes') : '') + (Resenas.situacion() === 'apagadas' ? '. Recorre el estante, vuela por el mapa o elige un libro al azar.' : '. Recorre el estante, vuela por el mapa o deja tu opinión en cualquier libro.');
 }
 function pintarCielo() {
   const caja = $('cielo-puntos'); caja.textContent = '';
@@ -262,10 +281,16 @@ function librosVisibles() {
   if (o === 'resenados') l.sort((a, b) => resenasDe(b.id).length - resenasDe(a.id).length || a.i - b.i);
   return l;
 }
+/* «Mejor valorados» y «Más reseñados» solo se ofrecen cuando hay reseñas */
+function pintarOrden() {
+  const hay = Resenas.hay(); $('orden').querySelectorAll('option').forEach((o) => { if (o.value === 'valorados' || o.value === 'resenados') { o.hidden = !hay; o.disabled = !hay; } });
+}
+const CHICA = window.matchMedia('(max-width: 760px)'), PRIMEROS = 8;          // en el teléfono el catálogo parte con unos pocos libros
 function pintarRejilla(animar) {
   const caja = $('rejilla'); caja.textContent = '';
-  const l = librosVisibles();
-  l.forEach((x) => caja.appendChild(fichaLibro(x)));
+  const l = librosVisibles(), corta = CHICA.matches && !estado.todos && l.length > PRIMEROS + 2;
+  (corta ? l.slice(0, PRIMEROS) : l).forEach((x) => caja.appendChild(fichaLibro(x)));
+  $('ver-todos').hidden = !corta; $('ver-todos').textContent = 'Ver los ' + l.length + ' libros';
   $('cuenta').textContent = l.length + ' de ' + LIBROS.length + ' libros';
   $('sin-resultados').hidden = l.length > 0;
   if (animar && gsapOk && !SIN_MOV && l.length) gsap.from(Array.from(caja.children).slice(0, 14), { opacity: 0, y: 12, duration: .3, ease: 'power1.out', stagger: .025, clearProps: 'opacity,transform' });
@@ -284,21 +309,20 @@ function pintarEstrellas() {
   $('mi-nota').textContent = estado.nota ? estado.nota + ' de 5' : 'Sin puntuar';
 }
 function pintarOpiniones(l) {
-  const r = resenasDe(l.id); const m = mediaTexto(r);
-  $('libro-media').textContent = m ? '★ ' + m : ''; $('libro-media').hidden = !m;
-  $('libro-cuenta').textContent = r.length ? plural(r.length, 'reseña de visitantes', 'reseñas de visitantes') : 'Aún sin reseñas de visitantes';
+  const r = resenasDe(l.id), m = mediaTexto(r), situacion = Resenas.situacion();
+  $('libro-promedio').hidden = !r.length; $('libro-media').textContent = m ? '★ ' + m : ''; $('libro-media').hidden = !m;
+  $('libro-cuenta').textContent = plural(r.length, 'reseña de visitantes', 'reseñas de visitantes');
+  $('libro-resenas').hidden = situacion === 'apagadas'; $('formulario').hidden = situacion === 'caidas' && !estado.nota && !$('campo-texto').value;          // a quien ya estaba escribiendo no se le quita el formulario
   $('sin-opiniones').hidden = r.length > 0;
+  $('sin-opiniones').textContent = situacion === 'cargando' ? 'Cargando las reseñas…' : situacion === 'caidas' ? 'Las reseñas no cargaron. Vuelve a intentarlo en un rato.' : 'Nadie ha reseñado este libro todavía. Sé la primera persona.';
   const ul = $('opiniones'); ul.textContent = '';
-  r.forEach((op, i) => {
+  r.forEach((op) => {
     const li = crear('li', 'opinion'); const cab = crear('div', 'opinion-cabeza');
     cab.appendChild(crear('b', null, op.nombre || 'Anónimo'));
-    if (op.nota) { const s = crear('span', null, estrellasTexto(op.nota)); s.setAttribute('aria-label', op.nota + ' de 5 estrellas'); cab.appendChild(s); }
+    if (op.nota) { const s = crear('span', null, estrellasTexto(op.nota)); s.setAttribute('role', 'img'); s.setAttribute('aria-label', op.nota + ' de 5 estrellas'); cab.appendChild(s); }
     li.appendChild(cab); if (op.texto) li.appendChild(crear('p', null, op.texto));
-    const pie = crear('div', 'opinion-pie');
-    pie.appendChild(crear('span', null, new Date(op.fecha).toLocaleDateString(LOCAL, { day: 'numeric', month: 'short', year: 'numeric' })));
-    const borrar = crear('button', 'enlace', 'Borrar'); borrar.type = 'button'; borrar.setAttribute('aria-label', 'Borrar la reseña de ' + (op.nombre || 'Anónimo'));
-    borrar.addEventListener('click', () => { const lista = resenasDe(l.id).slice(); lista.splice(i, 1); estado.resenas[l.id] = lista; guardar(estado.resenas); pintarOpiniones(l); pintarResumen(); pintarRejilla(false); $('aviso').textContent = 'Reseña borrada.'; });
-    pie.appendChild(borrar); li.appendChild(pie); ul.appendChild(li);
+    li.appendChild(crear('div', 'opinion-pie', new Date(op.fecha).toLocaleDateString(LOCAL, { day: 'numeric', month: 'short', year: 'numeric' })));
+    ul.appendChild(li);
   });
 }
 function pintarLibro(id) {
@@ -314,7 +338,7 @@ function pintarLibro(id) {
     b.addEventListener('click', () => { estado.etiqueta = e; estado.filtro = 'todos'; estado.busca = ''; $('busca').value = ''; pintarLeyenda(); pintarFiltros(); apagarLomos(); pintarRejilla(false); irA('literatura/catalogo'); }); et.appendChild(b); });
   const enArbol = SABERES.filter((s) => (s.libros || []).includes(id)), sab = $('libro-saberes'); sab.textContent = ''; sab.hidden = !enArbol.length;
   if (enArbol.length) { sab.appendChild(document.createTextNode('En lo que sé y me gusta saber: ')); enArbol.forEach((s) => { const a = crear('a', 'etiqueta', s.nombre); a.href = '#/conocimientos/' + s.id; sab.appendChild(a); }); }
-  $('libro-mia').textContent = l.resena ? ((l.estrellas ? estrellasTexto(l.estrellas) + '  ' : '') + l.resena) : 'Todavía no escribo mi reseña de este libro.';
+  $('libro-mia-caja').hidden = !l.resena && !l.estrellas; $('libro-mia').textContent = [l.estrellas ? estrellasTexto(l.estrellas) : '', l.resena].filter(Boolean).join('  ');
   pintarOpiniones(l); pintarEstrellas();
   const vec = $('libro-vecinos'); vec.textContent = '';
   VECINOS[id].slice(0, 6).forEach((v) => { const f = fichaLibro(PORID[v.id], loQueComparten(v)); vec.appendChild(f); });
@@ -329,19 +353,18 @@ function pintarLibro(id) {
     gsap.from(grande, { rotationY: -28, x: -24, opacity: 0, duration: .5, ease: 'power2.out', transformPerspective: 1000, transformOrigin: 'left center', clearProps: 'transform,opacity' });
   }
 }
-$('formulario').addEventListener('submit', (ev) => {
+$('formulario').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  const l = PORID[estado.libro]; if (!l) return;
-  const texto = $('campo-texto').value.trim(); const nombre = $('campo-nombre').value.trim().slice(0, 40);
-  if (!estado.nota && texto.length < 2) { $('aviso').textContent = 'Marca una puntuación o escribe una reseña antes de publicar.'; return; }
-  const lista = resenasDe(l.id).slice();
-  lista.push({ nombre: nombre || 'Anónimo', texto: texto.slice(0, 1200), nota: estado.nota, fecha: new Date().toISOString() });
-  estado.resenas[l.id] = lista; guardar(estado.resenas);
-  estado.nota = 0; $('campo-nombre').value = ''; $('campo-texto').value = '';
-  pintarOpiniones(l); pintarEstrellas(); pintarResumen(); pintarRejilla(false);
-  $('aviso').textContent = 'Reseña publicada. Gracias por opinar.';
-  const ultima = $('opiniones').lastElementChild;
-  if (ultima && gsapOk && !SIN_MOV) gsap.from(ultima, { opacity: 0, y: 14, duration: .35, ease: 'power2.out', clearProps: 'opacity,transform' });
+  const l = PORID[estado.libro], aviso = $('aviso'), boton = $('enviar-resena'); if (!l || boton.disabled) return;
+  const texto = $('campo-texto').value.trim();
+  if (!estado.nota && texto.length < 2) { aviso.textContent = 'Marca una puntuación o escribe una reseña antes de enviarla.'; return; }
+  boton.disabled = true; aviso.textContent = 'Enviando tu reseña…';
+  const falla = await Resenas.enviar({ libro: l.id, nombre: $('campo-nombre').value.trim(), texto: texto, nota: estado.nota });
+  boton.disabled = false;
+  if (estado.libro !== l.id) { avisoSitio(falla ? 'Tu reseña anterior no se pudo enviar.' : 'Tu reseña llegó. Gracias.'); return; }          // cambió de libro mientras se enviaba
+  if (falla) { aviso.textContent = falla === 'espera' ? 'Llegaron muchas reseñas seguidas. Lo que escribiste sigue aquí: envíalo más tarde.' : 'No se pudo enviar. Lo que escribiste sigue aquí: inténtalo de nuevo en un momento.'; return; }
+  estado.nota = 0; $('campo-nombre').value = ''; $('campo-texto').value = ''; pintarEstrellas();
+  aviso.textContent = 'Gracias. Leeré tu reseña y, si todo está bien, aparecerá aquí.';
 });
 $('copiar').addEventListener('click', () => {
   const hecho = () => { $('copiar-texto').textContent = 'Enlace copiado'; };
@@ -450,7 +473,7 @@ const Mapa = (function () {
   function pintarTarjeta(id) {
     const l = PORID[id], t = $('mapa-tarjeta'); t.textContent = '';
     const cab = crear('div', 'mt-cabeza'); cab.appendChild(tapa(l));
-    const txt = crear('div'); txt.appendChild(crear('h2', 'titulo', l.titulo)); txt.appendChild(crear('p', null, l.autor)); txt.appendChild(crear('p', null, TEMAS[l.tema] + '. ' + notaTexto(l.id) + '.')); cab.appendChild(txt);
+    const txt = crear('div'); txt.appendChild(crear('h2', 'titulo', l.titulo)); txt.appendChild(crear('p', null, l.autor)); txt.appendChild(crear('p', null, [TEMAS[l.tema], notaTexto(l.id)].filter(Boolean).join('. ') + '.')); cab.appendChild(txt);
     const cerrar = crear('button', 'mt-cerrar'); cerrar.type = 'button'; cerrar.setAttribute('aria-label', 'Cerrar y ver todo el mapa'); cerrar.appendChild(icono('x')); cerrar.addEventListener('click', () => soltar(true)); cab.appendChild(cerrar);
     t.appendChild(cab);
     const leer = crear('a', 'boton linea', 'Abrir la página del libro'); leer.href = '#/libro/' + id; t.appendChild(leer);
@@ -577,6 +600,19 @@ function pintarCharlas() {
   });
 }
 
+/* ═══════════ Correo: la dirección está solo en CORREO (datos.js); aquí se pone en cada botón de contacto ═══════════ */
+const Correo = (function () {
+  const hay = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CORREO);
+  function enlace(para) {
+    if (para !== 'cv') return 'mailto:' + CORREO;
+    const asunto = 'Quiero ver tu currículum', cuerpo = ['Hola, Ignacio:', '', 'Me gustaría ver tu currículum. Soy '].join('\r\n');
+    return 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  }
+  document.querySelectorAll('[data-correo]').forEach((a) => { a.hidden = !hay; if (!hay) return; a.href = enlace(a.dataset.correo); if (a.hasAttribute('data-direccion')) a.textContent = CORREO; });
+  document.querySelectorAll('[data-correo-bloque]').forEach((x) => { x.hidden = !hay; });
+  return { hay, enlace };
+})();
+
 /* ═══════════ Currículum: va cifrado y solo se abre con el código ═══════════ */
 const CV = (function () {
   const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -603,9 +639,9 @@ const CV = (function () {
     raiz.appendChild(edu);
     const hab = bloque('Habilidades'); const ul = crear('ul', 'cv-habilidades'); cv.habilidades.forEach((x) => ul.appendChild(crear('li', null, x))); hab.appendChild(ul); raiz.appendChild(hab);
     const cerrar = crear('button', 'boton linea', 'Cerrar el currículum'); cerrar.type = 'button'; cerrar.style.alignSelf = 'flex-start';
-    cerrar.addEventListener('click', () => { caja.hidden = true; caja.textContent = ''; $('cerradura').hidden = false; $('cv-codigo').value = ''; $('cv-aviso').textContent = ''; $('cv-codigo').focus(); });
+    cerrar.addEventListener('click', () => { caja.hidden = true; caja.textContent = ''; $('cv-puerta').hidden = false; $('cv-codigo').value = ''; $('cv-aviso').textContent = ''; $('cv-codigo').focus(); });
     raiz.appendChild(cerrar);
-    caja.appendChild(raiz); caja.hidden = false; $('cerradura').hidden = true;
+    caja.appendChild(raiz); caja.hidden = false; $('cv-puerta').hidden = true;
     if (gsapOk && !SIN_MOV) gsap.from(raiz.children, { opacity: 0, y: 14, duration: .4, ease: 'power2.out', stagger: .05, clearProps: 'opacity,transform' });
   }
   $('cerradura').addEventListener('submit', async (ev) => {
@@ -617,26 +653,28 @@ const CV = (function () {
     try { const cv = await descifrar(codigo); aviso.textContent = ''; pintar(cv); Visitas.pagina(EN_RUTAS ? direccion('cv') + '/abierto' : '/cv/abierto', EN_RUTAS ? direccion('cv') + '/abierto' : '/cv/abierto'); Visitas.avisar('cv', '/cv'); }
     catch (e) { aviso.textContent = 'Ese código no abre el currículum. Revisa que esté bien escrito.'; forma.classList.remove('error'); void forma.offsetWidth; forma.classList.add('error'); $('cv-codigo').select(); }
   });
-  return { alEntrar(enfocar) { if (!$('cerradura').hidden && enfocar) $('cv-codigo').focus({ preventScroll: true }); } };
+  return { alEntrar(enfocar) { if (!$('cv-puerta').hidden && enfocar) $('cv-codigo').focus({ preventScroll: true }); } };
 })();
 
 /* ═══════════ Buscador general (Ctrl o Cmd + K) ═══════════ */
 const Paleta = (function () {
   const dlg = $('paleta'), entrada = $('paleta-entrada'), lista = $('paleta-lista'); let activo = 0, opciones = [];
   const SECCIONES = [['Portada', '#/'], ['Ingeniería', '#/ingenieria'], ['Lo que sé y me gusta saber (árbol de conocimientos)', '#/conocimientos'], ['Bitácora de código', '#/ingenieria/bitacora'], ['Literatura', '#/literatura'], ['El estante', '#/literatura/estante'], ['El mapa de lecturas', '#/mapa'], ['Eventos', '#/eventos'], ['Currículum', '#/cv']];
+  const ACCIONES = [['Sorpréndeme: un libro, un tema o un proyecto al azar', () => sorprender()]].concat(Correo.hay ? [['Escribirle un correo a Ignacio', () => { location.href = Correo.enlace(); }]] : []);
   function pintar() {
     const q = normal(entrada.value.trim()); lista.textContent = '';
     opciones = SECCIONES.filter((s) => !q || normal(s[0]).includes(q)).map((s) => ({ texto: s[0], tipo: 'Sección', ir: s[1] }))
+      .concat(ACCIONES.filter((x) => !q || normal(x[0]).includes(q)).map((x) => ({ texto: x[0], tipo: 'Acción', hacer: x[1] })))
       .concat(LIBROS.filter((l) => !q || normal(l.titulo + ' ' + l.autor + ' ' + l.etiquetas.join(' ')).includes(q)).map((l) => ({ texto: l.titulo, tipo: l.autor, ir: '#/libro/' + l.id })))
       .concat(Codigo.proyectos.filter((p) => q && normal(p.titulo + ' ' + p.tec.join(' ') + ' codigo').includes(q)).map((p) => ({ texto: p.titulo, tipo: 'Código en ejecución', ir: '#/codigo/' + encodeURIComponent(p.id) })))
       .concat(SABERES.filter((s) => q && normal(s.nombre + ' ' + s.texto + ' conocimiento').includes(q)).map((s) => ({ texto: s.nombre, tipo: 'Conocimiento' + (s.en ? ', en ' + s.en : ''), ir: '#/conocimientos/' + s.id })));
-    if (!q) opciones = opciones.slice(0, 12);
+    if (!q) opciones = opciones.slice(0, 14);
     activo = Math.min(activo, Math.max(0, opciones.length - 1));
     if (!opciones.length) { lista.appendChild(crear('li', 'vacio', 'Nada coincide con esa búsqueda.')); return; }
     opciones.forEach((o, i) => { const li = crear('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === activo)); li.appendChild(crear('span', null, o.texto)); li.appendChild(crear('span', null, o.tipo));
       li.addEventListener('click', () => abrirOpcion(o)); lista.appendChild(li); if (i === activo) li.scrollIntoView({ block: 'nearest' }); });
   }
-  function abrirOpcion(o) { dlg.close(); flipEstado = null; irA(o.ir); }
+  function abrirOpcion(o) { dlg.close(); flipEstado = null; if (o.hacer) o.hacer(); else irA(o.ir); }
   function abrir() { if (dlg.open) return; entrada.value = ''; activo = 0; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); pintar(); entrada.focus(); }
   entrada.addEventListener('input', () => { activo = 0; pintar(); });
   entrada.addEventListener('keydown', (ev) => {
@@ -909,11 +947,32 @@ const Codigo = (function () {
     return promesaTextos;
   }
 
-  /* ── La bitácora de Ingeniería: un renglón por día programado ── */
+  /* ── La bitácora de Ingeniería: los proyectos para empezar (DESTACADOS, en datos.js) ── */
+  const destacados = DESTACADOS.map((id) => POR[id]).filter(Boolean);
+  function pintarDestacados() {
+    const caja = $('destacados'); caja.textContent = ''; caja.hidden = !destacados.length;
+    destacados.forEach((p, i) => {
+      const a = crear('a', 'destacado'), ult = p.versiones[p.versiones.length - 1]; a.href = ruta(p);
+      if (!i && p.miniatura) { a.classList.add('con-imagen'); const img = new Image(1200, 750); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = p.miniatura; img.addEventListener('error', () => { img.remove(); a.classList.remove('con-imagen'); }); a.appendChild(img); }
+      const texto = crear('span', 'destacado-texto');
+      texto.appendChild(crear('span', 'destacado-tec', p.tec.join(', ') + ' · ' + partes(ult.fecha)[0]));
+      texto.appendChild(crear('span', 'destacado-titulo titulo', p.titulo));
+      texto.appendChild(crear('span', 'destacado-resumen', p.resumen));
+      const ir = crear('span', 'paso-ir'); ir.appendChild(icono('play')); ir.appendChild(document.createTextNode('Ejecutar')); texto.appendChild(ir);
+      a.appendChild(texto); caja.appendChild(a);
+    });
+  }
+  function abrirDias(si) {
+    $('bitacora-dias').hidden = !si; $('ver-dias').setAttribute('aria-expanded', String(si));
+    $('ver-dias').textContent = si ? 'Ocultar los días' : 'Ver los ' + PROYECTOS.length + ' proyectos, día por día';
+  }
+  $('ver-dias').addEventListener('click', () => abrirDias($('bitacora-dias').hidden));
+
+  /* ── Y todo lo programado: un renglón por día, del más nuevo al más antiguo ── */
   let filtro = 'todo';
   function pintarBitacora() {
     if (!PROYECTOS.length) return;
-    $('bitacora').hidden = false; $('sin-bitacora').hidden = true;
+    if ($('bitacora').hidden) { $('bitacora').hidden = false; $('sin-bitacora').hidden = true; pintarDestacados(); abrirDias(!destacados.length); }
     const filtros = $('bitacora-filtros'); filtros.textContent = '';
     [['todo', 'Todo']].concat(Object.keys(FAMILIAS).filter((k) => PROYECTOS.some((p) => p.familia === k)).map((k) => [k, FAMILIAS[k]])).forEach((par) => {
       const b = crear('button', 'filtro'); b.type = 'button'; b.setAttribute('aria-pressed', String(filtro === par[0]));
@@ -924,7 +983,7 @@ const Codigo = (function () {
     });
     const pasos = PASOS.filter((x) => filtro === 'todo' || x.p.familia === filtro);
     const porDia = new Map();
-    pasos.forEach((x) => { if (!porDia.has(x.v.fecha)) porDia.set(x.v.fecha, new Map()); const delDia = porDia.get(x.v.fecha); if (!delDia.has(x.p.id)) delDia.set(x.p.id, []); delDia.get(x.p.id).push(x); });
+    pasos.slice().reverse().forEach((x) => { if (!porDia.has(x.v.fecha)) porDia.set(x.v.fecha, new Map()); const delDia = porDia.get(x.v.fecha); if (!delDia.has(x.p.id)) delDia.set(x.p.id, []); delDia.get(x.p.id).push(x); });
     const dias = $('dias'); dias.textContent = '';
     let mes = null, lista = null;
     porDia.forEach((proyectos, fecha) => {
@@ -933,7 +992,7 @@ const Codigo = (function () {
       cuando.appendChild(crear('b', null, String(partes(fecha)[2]))); cuando.appendChild(document.createTextNode(diaSemana(fecha))); li.appendChild(cuando);
       const caja = crear('div');
       proyectos.forEach((xs) => {
-        const ult = xs[xs.length - 1], a = crear('a', 'paso'); a.href = ruta(ult.p, ult.v);
+        const ult = xs[0], a = crear('a', 'paso'); a.href = ruta(ult.p, ult.v);
         const titulo = crear('span', 'paso-titulo'); titulo.appendChild(crear('span', 'fam fam-' + ult.p.familia)); titulo.appendChild(document.createTextNode(ult.p.titulo)); a.appendChild(titulo);
         a.appendChild(crear('span', 'paso-mensaje', '«' + ult.v.mensaje + '»' + (xs.length > 1 ? ', ' + xs.length + ' versiones ese día' : '')));
         const lado = crear('span', 'paso-lado'); lado.appendChild(crear('span', 'paso-tec', ult.p.tec.join(', ')));
@@ -1119,8 +1178,18 @@ const Codigo = (function () {
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && $('pantalla').classList.contains('amplia')) ampliar(false); });
     if (typeof ResizeObserver === 'function') new ResizeObserver(ajustar).observe($('lienzo')); else window.addEventListener('resize', ajustar);
   }
-  return { proyectos: PROYECTOS, proyecto: (id) => POR[id] || null, resolver, mostrar, salir, vecino, pintarBitacora, activo: () => !!actualV };
+  return { proyectos: PROYECTOS, destacados, proyecto: (id) => POR[id] || null, resolver, mostrar, salir, vecino, pintarBitacora, activo: () => !!actualV };
 })();
+
+/* ═══════════ «Sorpréndeme»: una página al azar, distinta de la anterior ═══════════ */
+let ultimaSorpresa = '';
+function sorprender() {
+  const clases = [LIBROS.map((l) => 'libro/' + l.id), SABERES.map((s) => 'conocimientos/' + s.id), Codigo.destacados.map((p) => 'codigo/' + encodeURIComponent(p.id))].filter((c) => c.length);
+  const una = (lista) => lista[Math.floor(Math.random() * lista.length)];
+  let destino; do destino = una(una(clases)); while (destino === ultimaSorpresa || destino === rutaActual());          // primero qué tipo de página y después cuál: así los proyectos también salen
+  ultimaSorpresa = destino; flipEstado = null; irA(destino);
+}
+$('sorpresa').addEventListener('click', sorprender);
 
 const VISTAS = ['portada', 'ingenieria', 'conocimientos', 'codigo', 'literatura', 'mapa', 'libro', 'eventos', 'cv'];
 const TITULOS = { portada: 'Ignacio Damanes', ingenieria: 'Ingeniería', conocimientos: 'Lo que sé y me gusta saber', literatura: 'Literatura', mapa: 'El mapa de mis lecturas', eventos: 'Eventos', cv: 'Currículum' };
@@ -1163,6 +1232,7 @@ function navegar() {
   if (r.vista === 'mapa') Mapa.mostrar(r.id); else Mapa.pausar();
   if (r.vista === 'cv') CV.alEntrar(!primera);
   if (r.vista === 'conocimientos') Saberes.mostrar(r.id);
+  if (r.vista === 'literatura' || r.vista === 'libro' || r.vista === 'mapa') Resenas.cargar();
   let otroProyecto = false;
   if (r.vista === 'codigo') otroProyecto = Codigo.mostrar(r); else if (Codigo.activo()) Codigo.salir();
   const saber = r.vista === 'conocimientos' && r.id ? RAMAS.concat(SABERES).find((s) => s.id === r.id) : null;          // el mismo título que trae la página ya armada de cada dirección
@@ -1214,9 +1284,11 @@ window.addEventListener(EN_RUTAS ? 'popstate' : 'hashchange', navegar);
 (function () {
   if (/Mac|iPhone|iPad/.test(navigator.platform || '')) $('atajo').textContent = '⌘ K';
   ponerTema(document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'oscuro' : 'claro');
-  pintarResumen(); pintarCielo(); pintarEntradas(); crearEstante(); pintarOrdenEstante(); pintarLeyenda(); pintarFiltros(); pintarRejilla(false);
+  pintarResumen(); pintarCielo(); pintarEntradas(); crearEstante(); pintarOrdenEstante(); pintarLeyenda(); pintarFiltros(); pintarOrden(); pintarRejilla(false);
   pintarTrabajos(); Codigo.pintarBitacora(); pintarEventos();
   $('busca').addEventListener('input', (ev) => { estado.busca = ev.target.value; pintarRejilla(false); });
+  $('ver-todos').addEventListener('click', () => { estado.todos = true; pintarRejilla(false); const sigue = $('rejilla').children[PRIMEROS]; if (sigue) sigue.focus({ preventScroll: true }); });
+  if (CHICA.addEventListener) CHICA.addEventListener('change', () => pintarRejilla(false));
   $('orden').addEventListener('change', (ev) => { estado.orden = ev.target.value; pintarRejilla(true); });
   $('quitar-etiqueta').addEventListener('click', () => { estado.etiqueta = null; pintarFiltros(); pintarRejilla(true); });
   if (EN_RUTAS && /^#\//.test(location.hash)) irA(location.hash, true);

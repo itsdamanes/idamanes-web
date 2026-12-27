@@ -34,7 +34,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fuentes/newsreader-latin-standard-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fuentes/inter-latin-wght-normal.woff2">
 <link rel="preconnect" href="https://covers.openlibrary.org">
-<link rel="stylesheet" href="/assets/estilos.d1e8a8302c.css">
+<link rel="stylesheet" href="/assets/estilos.39f3ade265.css">
 
 </head>
 <body>
@@ -48,11 +48,11 @@
       <a href="#/literatura" data-nav="literatura">Reading</a>
       <a href="#/eventos" data-nav="eventos">Events</a>
       <a href="#/conocimientos" data-nav="conocimientos">What I know</a>
-      <a href="#/cv" data-nav="cv"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg>Résumé</a>
+      <a href="#/cv" data-nav="cv"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg><span class="menu-largo">Résumé</span><span class="menu-corto" aria-hidden="true">CV</span></a>
     </nav>
     <div class="barra-acciones">
       <button class="pastilla" id="abrir-paleta" type="button" aria-haspopup="dialog"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search</span><kbd id="atajo">Ctrl K</kbd></button>
-      <a class="pastilla idioma" id="cambiar-idioma" href="/conocimientos/equipo" hreflang="es" lang="es" aria-label="Leer este sitio en español"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg><span>ES</span></a>
+      <a class="pastilla idioma" id="cambiar-idioma" href="/conocimientos/equipo" hreflang="es" lang="es" aria-label="ES: leer este sitio en español"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg><span>ES</span></a>
       <button class="pastilla" id="boton-tema" type="button" aria-pressed="false"><span class="sol"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span><span class="luna"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span><span id="texto-tema">Dark mode</span></button>
     </div>
   </div>
@@ -65,7 +65,14 @@
   <div class="contenedor">
     <div class="portada-cabeza">
       <h1 class="titulo" id="h-portada" tabindex="-1">Ignacio Damanes</h1>
-      <p class="bajada">I build, I read and I organize. Pick where to start.</p>
+      <p class="bajada">Technical Business Manager at Robotipy: I help companies solve problems with automation and AI agents. Outside of work, I read philosophy and organize gatherings. Pick where to start.</p>
+      <div class="portada-acciones">
+        <div class="portada-botones">
+          <a class="boton" data-correo><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /> </svg>Email me</a>
+          <button class="boton linea" id="sorpresa" type="button"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /> </svg>Surprise me</button>
+        </div>
+        <p class="portada-redes"><a data-correo data-direccion></a><a href="https://www.linkedin.com/in/idamanes" rel="noopener">LinkedIn</a><a href="https://github.com/itsdamanes" rel="noopener">GitHub</a></p>
+      </div>
     </div>
     <nav class="puertas" aria-label="Site sections">
       <a class="puerta puerta-ing" href="#/ingenieria">
@@ -91,7 +98,7 @@
     <a class="cajon" href="#/cv">
       <span class="cajon-icono"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg></span>
       <span class="cajon-nombre titulo">Résumé</span>
-      <span class="cajon-texto">It opens with a code. If you have it, come in.</span>
+      <span class="cajon-texto">It opens with a code. If you don't have it, ask me.</span>
     </a>
     <a class="pregunta" href="#/conocimientos">
       <svg class="pregunta-dibujo" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><g fill="none" stroke-width="2.4" stroke-linecap="round"><path class="d1" d="M32 16C22 16 22 5 10 5"/><path class="d2" d="M32 16C22 16 22 16 10 16"/><path class="d3" d="M32 16C22 16 22 27 10 27"/><path class="d3" d="M32 16C42 16 42 5 54 5"/><path class="d1" d="M32 16C42 16 42 16 54 16"/><path class="d2" d="M32 16C42 16 42 27 54 27"/></g><circle class="centro" cx="32" cy="16" r="4.5"/></svg>
@@ -128,15 +135,15 @@
   </a>
 
   <section class="bitacora" id="bitacora" aria-labelledby="t-bitacora" hidden>
-    <div class="bitacora-cabeza">
-      <div>
-        <h2 class="titulo" id="t-bitacora">Code log</h2>
-        <p class="tenue">Each row is a day I wrote code. Pick one and that day's code runs right here, inside the page.</p>
-      </div>
+    <h2 class="titulo" id="t-bitacora">Code log</h2>
+    <p class="tenue bitacora-texto">Pick a project and its code runs right here, inside the page. These are a good place to start; further down is everything I've coded, day by day.</p>
+    <div class="destacados" id="destacados"></div>
+    <button class="boton linea" id="ver-dias" type="button" aria-expanded="false" aria-controls="bitacora-dias"></button>
+    <div class="bitacora-dias" id="bitacora-dias" hidden>
       <div class="filtros" id="bitacora-filtros" role="group" aria-label="Filter by technology"></div>
+      <p class="bitacora-cuenta tenue" id="bitacora-cuenta"></p>
+      <div id="dias"></div>
     </div>
-    <p class="bitacora-cuenta tenue" id="bitacora-cuenta"></p>
-    <div id="dias"></div>
     <p class="tenue nota-pie" id="bitacora-nota"></p>
   </section>
   <p class="tenue nota-pie" id="sin-bitacora">The rest of the code is on <a href="https://github.com/itsdamanes" rel="noopener">github.com/itsdamanes</a>.</p>
@@ -221,7 +228,7 @@
     <a class="volver" href="#/"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Home</a>
     <h1 class="titulo" id="h-literatura" tabindex="-1">Reading</h1>
     <p class="bajada" id="lit-resumen"></p>
-    <a class="cielo-mini" href="#/mapa" id="cielo-mini" aria-label="Open the map: the network of my reading">
+    <a class="cielo-mini" href="#/mapa" id="cielo-mini">
       <span class="cielo-puntos" id="cielo-puntos" aria-hidden="true"></span>
       <span class="cielo-leyenda"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m10.586 5.414-5.172 5.172" /> <path d="m18.586 13.414-5.172 5.172" /> <path d="M6 12h12" /> <circle cx="12" cy="20" r="2" /> <circle cx="12" cy="4" r="2" /> <circle cx="20" cy="12" r="2" /> <circle cx="4" cy="12" r="2" /> </svg>Each dot is a book. Tap to fly through the map.</span>
     </a>
@@ -269,6 +276,7 @@
       <button class="etiqueta activa" id="quitar-etiqueta" type="button" hidden></button>
     </div>
     <div class="rejilla" id="rejilla"></div>
+    <button class="boton linea ver-todos" id="ver-todos" type="button" hidden></button>
     <p class="tenue" id="sin-resultados" hidden>No book matches that search. Try another word or clear the filters.</p>
   </section>
 </div>
@@ -320,18 +328,18 @@
       <p class="libro-autor" id="libro-autor"></p>
       <div class="etiquetas" id="libro-etiquetas" aria-label="Tags"></div>
       <p class="libro-saberes" id="libro-saberes" hidden></p>
-      <div class="caja"><strong>My review</strong><span class="tenue" id="libro-mia"></span></div>
-      <div class="promedio"><b id="libro-media"></b><span class="tenue" id="libro-cuenta"></span></div>
+      <div class="caja" id="libro-mia-caja"><strong>My review</strong><span class="tenue" id="libro-mia"></span></div>
+      <div class="promedio" id="libro-promedio"><b id="libro-media"></b><span class="tenue" id="libro-cuenta"></span></div>
     </div>
   </article>
-  <section class="libro-resenas blanca" aria-labelledby="t-resenas">
+  <section class="libro-resenas blanca" id="libro-resenas" aria-labelledby="t-resenas">
     <div class="resenas-lista">
       <h2 class="titulo" id="t-resenas">What visitors think</h2>
-      <p class="tenue" id="sin-opiniones">Nobody has reviewed this book yet. Be the first.</p>
+      <p class="tenue" id="sin-opiniones" role="status"></p>
       <ul class="opiniones" id="opiniones"></ul>
     </div>
     <form class="formulario" id="formulario" novalidate>
-      <h3>Leave your anonymous review</h3>
+      <h3>Leave your review</h3>
       <fieldset class="estrellas">
         <legend>Your rating</legend>
         <span id="estrellas"></span>
@@ -339,7 +347,8 @@
       </fieldset>
       <label class="campo">Name (optional)<input id="campo-nombre" type="text" maxlength="40" placeholder="Anonymous" autocomplete="off"></label>
       <label class="campo">Your review<textarea id="campo-texto" maxlength="1200" placeholder="What did this book leave you with?"></textarea></label>
-      <button class="boton" type="submit">Post review</button>
+      <button class="boton" id="enviar-resena" type="submit">Send review</button>
+      <p class="tenue formulario-nota">I read it before posting it. Only what you write here and the date are saved.</p>
       <div class="aviso" id="aviso" role="status"></div>
     </form>
   </section>
@@ -376,20 +385,28 @@
     <a class="volver" href="#/"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Home</a>
     <h1 class="titulo" id="h-cv" tabindex="-1">Résumé</h1>
   </header>
-  <form class="cerradura blanca" id="cerradura" novalidate>
-    <span class="cerradura-icono"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg></span>
-    <p class="cerradura-texto">This section opens with a code. If Ignacio gave it to you, type it here.</p>
-    <label class="campo">Access code<input id="cv-codigo" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-    <button class="boton" type="submit">Open the résumé</button>
-    <div class="aviso" id="cv-aviso" role="alert"></div>
-  </form>
+  <div class="cv-puerta" id="cv-puerta">
+    <form class="cerradura blanca" id="cerradura" novalidate>
+      <span class="cerradura-icono"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg></span>
+      <p class="cerradura-texto">This section opens with a code. If Ignacio gave it to you, type it here.</p>
+      <label class="campo">Access code<input id="cv-codigo" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <button class="boton" type="submit">Open the résumé</button>
+      <div class="aviso" id="cv-aviso" role="alert"></div>
+    </form>
+    <section class="cv-pedir" aria-labelledby="t-pedir" data-correo-bloque>
+      <h2 class="titulo" id="t-pedir">Don't have the code?</h2>
+      <p>Ask me for it by email and tell me who you are.</p>
+      <a class="boton linea" data-correo="cv"><svg class="icono" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /> </svg>Ask for the code</a>
+      <a class="cv-direccion" data-correo="cv" data-direccion></a>
+    </section>
+  </div>
   <div id="cv-contenido" hidden></div>
 </div>
 
 </main>
 
 <footer class="contenedor pie">
-  <span>Ignacio Damanes, Santiago, Chile. <a href="https://www.linkedin.com/in/idamanes" rel="noopener">LinkedIn</a> and <a href="https://github.com/itsdamanes" rel="noopener">GitHub</a>.</span>
+  <span>Ignacio Damanes, Santiago, Chile. <span data-correo-bloque><a data-correo>Email</a>, </span><a href="https://www.linkedin.com/in/idamanes" rel="noopener">LinkedIn</a> and <a href="https://github.com/itsdamanes" rel="noopener">GitHub</a>.</span>
   <span>Covers from <a href="https://openlibrary.org" rel="noopener">Open Library</a>. Built with GSAP, force-graph and Lucide.</span>
   <span class="pie-visitas">This site counts its visits without cookies and without storing personal data.</span>
 </footer>
@@ -408,6 +425,6 @@
 
 
 <script defer src="/assets/gsap.0a7d131333.js"></script>
-<script defer src="/assets/app.en.5dca2c9604.js"></script>
+<script defer src="/assets/app.en.43b2bbb53e.js"></script>
 </body>
 </html>

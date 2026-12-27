@@ -3,7 +3,8 @@
 Sitio personal en español y en inglés: una portada con tres entradas (Ingeniería, Literatura, Eventos)
 y un cuarto acceso, Currículum, que se abre con un código. Debajo, el botón «¿Qué es lo que sé y me
 gusta saber?» abre un árbol que mezcla lo estudiado, lo aprendido trabajando y los libros leídos.
-En Ingeniería, la bitácora de código ejecuta dentro de la página los proyectos de GitHub, día por día.
+En Ingeniería, la bitácora de código ejecuta dentro de la página los proyectos de GitHub: primero los
+destacados y, si alguien quiere más, todos los días. En Literatura, los visitantes pueden reseñar cada libro.
 
 ## Verlo en tu computador
 
@@ -15,6 +16,8 @@ npm start        # sirve publicar/ en http://localhost:4173, igual que Vercel (i
 
 Así ves el sitio tal como quedará publicado, con sus direcciones reales. No necesita `npm install`; se
 detiene con Ctrl + C. El contador de visitas no corre en localhost, y los avisos solo se muestran en la terminal.
+Las reseñas también se pueden probar: quedan en la memoria del programa (se borran al detenerlo) y se aprueban en
+http://localhost:4173/moderar con la clave `clave-de-prueba-local`.
 
 La otra forma, sin terminal:
 
@@ -31,11 +34,14 @@ funcionan las demostraciones hechas con HTML y CSS.
 
 | Archivo | Para qué sirve |
 |---|---|
-| `src/datos.js` | Todo el contenido público: libros, temas, trabajos de ingeniería, árbol de conocimientos, eventos y charlas |
+| `src/datos.js` | Todo el contenido público: correo de contacto, libros, temas, trabajos de ingeniería, proyectos destacados, árbol de conocimientos, eventos y charlas |
 | `conocimientos-origen.md` | Qué ramos de la malla alimentan cada tema del árbol. **Privado: no se publica** |
 | `src/cv-privado.json` | El currículum, sin cifrar. **No se publica ni se sube a git** |
 | `codigo-cv.txt` | El código que abre el currículum, en una sola línea. **No se sube a git** |
 | `src/plantilla.html`, `src/estilos.css`, `src/app.js` | Estructura, diseño (tema claro y oscuro) y comportamiento |
+| `src/api/resenas.js` | La función que recibe, entrega y modera las reseñas. `npm run build` la deja lista en `publicar/api/resenas.mjs` |
+| `src/api/en-memoria.js` | El reemplazo de la base de datos para `npm start` y las pruebas. No se publica |
+| `src/moderar.jsx`, `src/moderar.html` | El panel privado `/moderar`, hecho con React |
 | `github.mjs` | Lee los repositorios de GitHub y prepara cada versión para ejecutarse (`src/codigo.json`) |
 | `github/ajustes.json` | Usuario de GitHub, títulos y resúmenes de cada proyecto, y lo que se quiere ocultar |
 | `github/estado.json` | Qué demostraciones funcionaron al probarlas en un navegador |
@@ -50,8 +56,9 @@ funcionan las demostraciones hechas con HTML y CSS.
 | `vista-previa/` | El sitio en un solo archivo por idioma, para abrirlo con doble clic. No se publica |
 | `publicar/` | **La carpeta que se sube a Vercel**: el sitio, la función de avisos, los iconos y la imagen que aparece al compartir el enlace |
 | `publicar/api/aviso.js` | La función que te avisa cuando alguien entra o abre el currículum |
+| `publicar/miniaturas/` | La imagen del primer proyecto destacado |
 | `cambiar-codigo.mjs` | Cambia el código del currículum sin instalar nada |
-| `probar-aviso.mjs` | Pruebas de la función de avisos (`node probar-aviso.mjs`, no usa internet) |
+| `probar-aviso.mjs`, `probar-resenas.mjs` | Pruebas de las dos funciones (`npm test`, no usan internet) |
 
 ## Cambiar algo y volver a generar el sitio
 
@@ -62,6 +69,18 @@ npm run build    # genera publicar/ y vista-previa/
 
 Si agregas o cambias un texto en español y no tiene traducción, `npm run build` se detiene y lista lo que
 falta; se completa en `src/en/` (ver «El sitio en inglés»).
+
+En una copia recién bajada de git no están el currículum ni su código (son privados y viven solo en tu
+computador). Ahí `npm run build` también funciona: conserva el currículum que ya está cifrado en `publicar/datos/`.
+
+### La frase de la portada, el correo y los proyectos destacados
+
+- La frase que te presenta está en `src/plantilla.html`, justo debajo del nombre (`class="bajada"`), y su versión en inglés
+  en `src/en/plantilla.json`. La descripción que muestran Google y LinkedIn está en `construir.mjs`, en `TXT`.
+- `CORREO`, al comienzo de `src/datos.js`, es la dirección pública de contacto: aparece en la portada, en Currículum, en
+  el pie y en el buscador. Si lo dejas vacío (`''`), esos enlaces desaparecen.
+- `DESTACADOS`, también en `src/datos.js`, son los repositorios que la bitácora de código muestra primero, en ese orden.
+  El primero va a todo el ancho y con imagen si existe `publicar/miniaturas/<repositorio>.webp` (1200 × 750).
 
 ### Agregar un libro
 
@@ -111,6 +130,8 @@ node cambiar-codigo.mjs
 Te pide el código nuevo dos veces, vuelve a cifrar el currículum (español e inglés, en `publicar/datos/` y en `vista-previa/`) y deja el código
 en `codigo-cv.txt`. No necesita `npm install`. Después hay que volver a publicar.
 (También sirve el camino largo: escribir el código en `codigo-cv.txt` y ejecutar `npm run build`.)
+
+Quien no tiene el código ve en la misma página un botón para pedírtelo por correo, con el mensaje ya empezado.
 
 El currículum va cifrado en `publicar/datos/cv.es.json` y `cv.en.json` (AES-256-GCM, con la clave derivada del código);
 el navegador lo descarga recién cuando alguien escribe un código.
@@ -202,6 +223,40 @@ Desde ahí tus visitas no se cuentan ni generan avisos. Con `#/contarme` se vuel
 - No se cuenta a quien tiene activado «No rastrear» (Do Not Track o Global Privacy Control), ni a los
   robots, ni las vistas del archivo abierto en el computador.
 - El pie del sitio avisa que las visitas se cuentan.
+- De las reseñas se guarda el libro, la puntuación, el texto, el nombre (si la persona lo escribe) y la fecha.
+
+## Las reseñas de los visitantes
+
+En la página de cada libro, cualquiera puede dejar una puntuación y un comentario. Nada se publica solo: cada
+reseña queda esperando, te llega un aviso (por los mismos canales de «El aviso al teléfono») y tú decides en
+**`/moderar`** si se publica, se retira o se borra. Las que publicas las ve todo el mundo, en los dos idiomas.
+
+Mientras no haya una base de datos conectada, el sitio funciona igual y la sección de reseñas no aparece.
+
+### Activarlas, una sola vez
+
+Los nombres de los botones de Vercel pueden haber cambiado un poco.
+
+1. **La base de datos.** En vercel.com, proyecto `idamanes` → **Storage** → crea una base **Neon** (Postgres), con el plan
+   gratis y la región de Washington D. C. (`iad1`, donde Vercel ejecuta las funciones si no eliges otra), y conéctala al
+   proyecto. Eso agrega sola la variable `DATABASE_URL`. La tabla la crea el sitio la primera vez que la necesita.
+2. **La clave del panel.** En **Settings → Environment Variables** agrega `RESENAS_CLAVE`, con una contraseña de 16
+   caracteres o más. Es la que pide `/moderar`; guárdala en tu gestor de contraseñas y no la escribas en ningún archivo.
+3. **Publica** el sitio (más abajo): las variables valen desde la publicación siguiente.
+4. **Pruébalas:** reseña un libro, entra a `https://idamanes.vercel.app/moderar`, publica la reseña y mira la página del
+   libro. Puede tardar unos minutos en verse, porque Vercel guarda una copia de la lista para no consultar la base
+   en cada visita.
+
+Para cambiar la clave, cambia la variable y vuelve a publicar.
+
+### Cómo se cuidan
+
+- Una persona puede enviar unas cinco reseñas cada media hora (la cuenta se lleva en la memoria de la función, así que es
+  aproximada) y nunca hay más de trescientas esperando revisión: eso sí lo cuida la base, y evita que alguien la llene.
+- Tras diez claves equivocadas, `/moderar` deja de responderle a esa conexión durante media hora.
+- El panel recuerda la clave en el navegador donde entraste, hasta que presiones **Salir**. No lo dejes abierto en un
+  computador ajeno.
+- React se descarga solo al abrir `/moderar`: quien visita el sitio no lo carga.
 
 ## Publicarlo en Vercel
 
@@ -224,7 +279,8 @@ Antes de pasar a producción:
 
 1. Pon tu propio código del currículum (`node cambiar-codigo.mjs`, desde la carpeta del proyecto).
 2. Activa Analytics en el proyecto (arriba) y, si quieres avisos, agrega la variable del canal.
-3. Revisa la vista previa en el computador y en el teléfono.
+3. Conecta la base de datos y la clave de las reseñas: la portada invita a leerlas y, sin la base, la sección no aparece.
+4. Revisa la vista previa en el computador y en el teléfono.
 
 Cada vez que cambies algo: `npm run build` y otra vez `npx vercel --prod` desde `publicar/`.
 
@@ -263,6 +319,8 @@ los convierte a la dirección real, en el idioma que corresponda.
 | `assets/grafo.*.js` (220 KB) | Solo al abrir el mapa de lecturas |
 | `assets/codigo.*.json` (524 KB) | Solo al ejecutar un proyecto de la bitácora |
 | `datos/cv.*.json` | Solo al escribir un código en Currículum |
+| `/api/resenas` | Solo en Literatura, en el mapa y en la página de un libro |
+| `assets/moderar.*.js` (React, 229 KB) | Solo en `/moderar` |
 | Tipografías (`fuentes/`) | Desde tu propio dominio, solo las que la página usa |
 
 Los archivos de `assets/` llevan una huella en el nombre (`app.es.5c620be2c5.js`): el navegador los guarda un
@@ -295,17 +353,13 @@ Las reseñas de visitantes se muestran como cada persona las escribió.
 `python3 og.py` las vuelve a dibujar (necesita Playwright y Chrome); mientras no exista la del libro nuevo,
 su página usa la imagen de Literatura.
 
-## Lo que todavía no hace
-
-Las puntuaciones y reseñas de visitantes se guardan en el navegador de cada persona.
-Para que todos vean las reseñas de todos hace falta una base de datos (por ejemplo, Supabase o Firebase).
-
 ## Créditos
 
 - Portadas: Open Library Covers API (openlibrary.org).
 - Animación: GSAP y su plugin Flip (gsap.com; licencia estándar sin costo de GSAP).
 - Mapa de grafos: force-graph, de Vasco Asturiano (licencia MIT).
 - Iconos: Lucide (licencia ISC).
+- Reseñas: el controlador de Postgres de Neon y, en el panel, React (los dos con licencia MIT).
 - Compilación de los proyectos de GitHub: esbuild (licencia MIT). Sus archivos y librerías llegan por jsDelivr.
 - Tipografías: Newsreader, Space Grotesk e Inter (licencia OFL), servidas por Google Fonts.
 - Criterios de movimiento y estilo: ui-ux-pro-max-skill (licencia MIT).

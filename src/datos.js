@@ -5,6 +5,8 @@
    Las etiquetas arman el mapa: dos libros se enlazan si comparten autor o etiquetas. */
 /* Dominios donde está publicado el sitio. El contador de visitas solo funciona ahí y en las vistas previas de Vercel. */
 const DOMINIOS = ['idamanes.vercel.app'];
+/* Correo de contacto: aparece en la portada, en Currículum y en el pie, a la vista de cualquiera. Si queda vacío (''), se ocultan esos botones. */
+const CORREO = 'ignacio.damanes@robotipy.dev';
 
 const TEMAS = { fil: 'Filosofía', des: 'Desarrollo personal', lit: 'Literatura', cie: 'Ciencia y crónica' };
 
@@ -59,6 +61,10 @@ const TRABAJOS = [
   { titulo: 'EventApp', fecha: '2016', rol: 'Cofundador', tecnologias: ['Aplicación móvil'],
     texto: 'Aplicación para conectar eventos con estudiantes universitarios. Fue finalista en un torneo de emprendimiento.' }
 ];
+
+/* Proyectos de GitHub que la bitácora muestra primero (nombre del repositorio). El primero va a todo el ancho y con su
+   imagen, si existe publicar/miniaturas/<repositorio>.webp (1200 × 750). */
+const DESTACADOS = ['Filoso_IA', 'Final-proyect-4geeks', 'Testing-Jest-proyect'];
 
 /* ═══════════ EVENTOS ═══════════ */
 const EVENTOS = [
