@@ -122,24 +122,25 @@ function loQueComparten(v) { return (v.mismoAutor ? 'Mismo autor' + (v.comunes.l
 
 /* ═══════════ Tapas: la portada pública o una dibujada ═══════════ */
 function tapa(l, grande, conAlt) {
-  // Siempre se dibuja una tapa propia; la foto pública (Open Library) se pone encima solo cuando termina de cargar.
-  const d = crear('div', 'tapa t-' + l.tema + (grande ? ' grande' : ''));
+  // Siempre se dibuja una tapa; la foto (de Open Library, o una tuya) se pone encima solo cuando termina de cargar.
+  const d = crear('div', 'tapa t-' + l.tema + (grande ? ' grande' : '')), dibujo = crear('div', 'tapa-dibujo');
   const h = semilla(l.id);
   d.style.setProperty('--d', (52 + h % 38) + '%'); d.style.setProperty('--px', (8 + (h >>> 4) % 50) + '%'); d.style.setProperty('--py', (30 + (h >>> 9) % 40) + '%');
-  const t = crear('span', 'tapa-titulo', l.titulo), a = crear('span', 'tapa-autor', l.autor);
-  t.setAttribute('aria-hidden', 'true'); a.setAttribute('aria-hidden', 'true');
-  d.appendChild(t); d.appendChild(a);
+  dibujo.setAttribute('aria-hidden', 'true');
+  dibujo.appendChild(crear('span', 'tapa-titulo', l.titulo)); dibujo.appendChild(crear('span', 'tapa-autor', l.autor)); d.appendChild(dibujo);
   if (l.portada) {
     const img = new Image();
     img.alt = conAlt ? 'Portada de «' + l.titulo + '»' : '';
     img.decoding = 'async'; if (!grande) img.loading = 'lazy';
+    if (l.recorte) img.style.aspectRatio = l.recorte;
     img.addEventListener('load', () => {
       if (img.naturalWidth < 20) { img.remove(); return; }            // Open Library responde 1×1 cuando no tiene la portada
-      if (img.naturalWidth / img.naturalHeight > 0.82) d.classList.add('entera');
       d.classList.add('con-imagen');
     });
     img.addEventListener('error', () => img.remove());
-    img.src = 'https://covers.openlibrary.org/b/id/' + l.portada + (grande ? '-L.jpg' : '-M.jpg');
+    const propia = typeof l.portada === 'string', foto = (talla) => propia ? l.portada : 'https://covers.openlibrary.org/b/id/' + l.portada + '-' + talla + '.jpg';
+    if (!grande && !propia) img.srcset = foto('M') + ' 1x, ' + foto('L') + ' 2x';   // la M mide 180 px de ancho: en pantallas finas se vería borrosa
+    img.src = foto(grande ? 'L' : 'M');
     d.appendChild(img);
   }
   return d;

@@ -183,16 +183,19 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }   /*
 .cajon-texto { color: var(--tenue); font-size: 15px; }
 
 /* ───────── Tapas: con imagen o dibujadas ───────── */
-.tapa { container-type: inline-size; position: relative; aspect-ratio: 2 / 3; border-radius: 4px 9px 9px 4px; overflow: hidden; background: var(--tc, var(--fondo-suave)); color: var(--sc, var(--texto)); border: 1.5px solid var(--bc, var(--linea)); display: flex; flex-direction: column; justify-content: space-between; padding: 12% 10% 10% 14%; box-shadow: 0 6px 16px rgba(11, 27, 58, .16); }
-.tapa::before { content: ''; position: absolute; left: 6%; top: 0; bottom: 0; border-left: 1px solid currentColor; opacity: .28; }
-.tapa::after { content: ''; position: absolute; width: var(--d, 70%); aspect-ratio: 1; left: var(--px, 40%); top: var(--py, 46%); border: 1px solid currentColor; border-radius: 50%; opacity: .22; }
+/* El hueco mide siempre 5:8. La foto conserva su propia proporción y se apoya abajo, como un libro en el estante:
+   así no se corta ningún título y la página no se mueve cuando la imagen termina de cargar. */
+.tapa { --caida: 0 6px 16px rgba(11, 27, 58, .16); position: relative; aspect-ratio: 5 / 8; border-radius: 4px 9px 9px 4px; color: var(--sc, var(--texto)); }
+.tapa-dibujo { container-type: inline-size; position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--tc, var(--fondo-suave)); border: 1.5px solid var(--bc, var(--linea)); display: flex; flex-direction: column; justify-content: space-between; padding: 12% 10% 10% 14%; box-shadow: var(--caida); transition: opacity .35s var(--suave), box-shadow .25s var(--suave); }
+.tapa-dibujo::before { content: ''; position: absolute; left: 6%; top: 0; bottom: 0; border-left: 1px solid currentColor; opacity: .28; }
+.tapa-dibujo::after { content: ''; position: absolute; width: var(--d, 70%); aspect-ratio: 1; left: var(--px, 40%); top: var(--py, 46%); border: 1px solid currentColor; border-radius: 50%; opacity: .22; }
 .tapa-titulo { position: relative; font-family: var(--titulos); font-weight: var(--peso-titulos); font-size: clamp(9px, 13.5cqw, 34px); line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
 .tapa-autor { position: relative; font-size: clamp(8px, 8.4cqw, 15px); line-height: 1.25; opacity: .88; }
-.tapa img { position: absolute; inset: -1.5px; z-index: 1; width: calc(100% + 3px); height: calc(100% + 3px); max-width: none; outline: 1px solid rgba(11, 27, 58, .14); outline-offset: -1px; object-fit: cover; opacity: 0; transition: opacity .35s var(--suave); }
-.tapa.con-imagen { border-color: transparent; background-clip: padding-box; }
+.tapa img { position: absolute; inset: auto 0 0; z-index: 1; width: 100%; height: auto; max-width: none; max-height: 100%; border-radius: inherit; box-shadow: var(--caida); outline: 1px solid rgba(11, 27, 58, .14); outline-offset: -1px; object-fit: cover; opacity: 0; transition: opacity .35s var(--suave), box-shadow .25s var(--suave); }
 .tapa.con-imagen img { opacity: 1; }
-.tapa.con-imagen.entera img { object-fit: contain; background: var(--fondo-suave); }
-.tapa.grande { border-radius: 6px 14px 14px 6px; box-shadow: var(--sombra); }
+.tapa.con-imagen .tapa-dibujo { opacity: 0; }
+.tapa.grande img, .mt-cabeza .tapa img { top: 0; bottom: auto; }          /* junto a un texto, se alinea con su primera línea */
+.tapa.grande { --caida: var(--sombra); border-radius: 6px 14px 14px 6px; }
 
 /* ───────── Literatura: cabecera y constelación ───────── */
 .lit-cabeza { padding-bottom: 8px; }
@@ -243,8 +246,8 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }   /*
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 22px; }
 .ver-todos { margin-top: 28px; }
 .ficha-libro { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--texto); }
-.ficha-libro .tapa { margin-bottom: 6px; transition: transform .25s var(--suave), box-shadow .25s var(--suave); }
-.ficha-libro:hover .tapa, .ficha-libro:focus-visible .tapa { transform: translateY(-6px) rotate(-1.2deg); box-shadow: var(--sombra); }
+.ficha-libro .tapa { margin-bottom: 6px; transition: transform .25s var(--suave); }
+.ficha-libro:hover .tapa, .ficha-libro:focus-visible .tapa { --caida: var(--sombra); transform: translateY(-6px) rotate(-1.2deg); }
 .fl-titulo { font-family: var(--titulos); font-weight: var(--peso-titulos); font-size: 18px; line-height: 1.2; }
 .fl-autor { font-size: 13px; color: var(--tenue); }
 .fl-nota { font-size: 13px; color: var(--tenue); }
@@ -1272,7 +1275,8 @@ const CV_CIFRADO = {"sal":"mJFSXqhFt7/eN8ScQnHPKg==","iv":"TXdc40KRJykSI/jw","da
 const OTRO_ARCHIVO = "Idamanes_sitio_interactivo_en.html";
 /* ═══════════ CONTENIDO PÚBLICO: edita aquí ═══════════
    Cada libro: id (no lo cambies una vez publicado), titulo, autor, tema y etiquetas.
-   Opcionales: corto (título breve para el lomo), portada (número de portada en Open Library),
+   Opcionales: corto (título breve para el lomo), portada (número de portada en Open Library, o una imagen tuya: '/portadas/mi-libro.jpg'),
+   recorte (ancho ÷ alto de la tapa, solo si esa foto trae márgenes blancos a los lados),
    resena (tu opinión) y estrellas (tu puntuación, de 1 a 5).
    Las etiquetas arman el mapa: dos libros se enlazan si comparten autor o etiquetas. */
 /* Dominios donde está publicado el sitio. El contador de visitas solo funciona ahí y en las vistas previas de Vercel. */
@@ -1284,32 +1288,32 @@ const TEMAS = { fil: 'Filosofía', des: 'Desarrollo personal', lit: 'Literatura'
 
 const LIBROS = [
   { id: 'apologia', titulo: 'Apología de Sócrates', autor: 'Platón', tema: 'fil', portada: 3350407, etiquetas: ['antigüedad', 'grecia', 'sócrates', 'ética', 'diálogo'] },
-  { id: 'criton', titulo: 'Critón', autor: 'Platón', tema: 'fil', etiquetas: ['antigüedad', 'grecia', 'sócrates', 'ética', 'política', 'diálogo'] },
+  { id: 'criton', titulo: 'Critón', autor: 'Platón', tema: 'fil', portada: 7900509, etiquetas: ['antigüedad', 'grecia', 'sócrates', 'ética', 'política', 'diálogo'] },
   { id: 'dialogos', titulo: 'Diálogos', autor: 'Platón', tema: 'fil', portada: 14409541, etiquetas: ['antigüedad', 'grecia', 'sócrates', 'metafísica', 'diálogo'] },
-  { id: 'presocraticos', titulo: 'Los presocráticos', autor: 'Varios autores', tema: 'fil', etiquetas: ['antigüedad', 'grecia', 'presocráticos', 'metafísica', 'cosmos'] },
+  { id: 'presocraticos', titulo: 'Los presocráticos', autor: 'Varios autores', tema: 'fil', portada: 5245490, etiquetas: ['antigüedad', 'grecia', 'presocráticos', 'metafísica', 'cosmos'] },
   { id: 'heraclito', titulo: 'Heráclito y Diógenes', autor: 'Guy Davenport (traductor)', tema: 'fil', portada: 6622630, etiquetas: ['antigüedad', 'grecia', 'presocráticos', 'aforismos', 'cinismo'] },
   { id: 'meditaciones', titulo: 'Meditaciones', autor: 'Marco Aurelio', tema: 'fil', portada: 10463661, etiquetas: ['antigüedad', 'roma', 'estoicismo', 'ética', 'aforismos', 'serenidad'] },
   { id: 'analectas', titulo: 'Analectas y otros tratados políticos y morales', autor: 'Confucio', tema: 'fil', corto: 'Analectas', portada: 12326755, etiquetas: ['antigüedad', 'china', 'ética', 'política', 'aforismos'] },
   { id: 'principe', titulo: 'El príncipe', autor: 'Nicolás Maquiavelo', tema: 'fil', portada: 14083564, etiquetas: ['renacimiento', 'italia', 'política', 'poder'] },
-  { id: 'metafisicas', titulo: 'Meditaciones metafísicas', autor: 'René Descartes', tema: 'fil', portada: 5233799, etiquetas: ['modernidad', 'francia', 'razón', 'conocimiento', 'metafísica'] },
+  { id: 'metafisicas', titulo: 'Meditaciones metafísicas', autor: 'René Descartes', tema: 'fil', portada: 10724711, etiquetas: ['modernidad', 'francia', 'razón', 'conocimiento', 'metafísica'] },
   { id: 'pensamientos', titulo: 'Pensamientos', autor: 'Blaise Pascal', tema: 'fil', portada: 13732797, etiquetas: ['modernidad', 'francia', 'fe', 'aforismos', 'existencia'] },
   { id: 'critica', titulo: 'Crítica de la razón pura', autor: 'Immanuel Kant', tema: 'fil', portada: 13221708, etiquetas: ['modernidad', 'alemania', 'razón', 'conocimiento', 'metafísica'] },
-  { id: 'manifiesto', titulo: 'El manifiesto comunista', autor: 'Karl Marx y Friedrich Engels', tema: 'fil', portada: 10671412, etiquetas: ['siglo xix', 'alemania', 'política', 'economía'] },
+  { id: 'manifiesto', titulo: 'El manifiesto comunista', autor: 'Karl Marx y Friedrich Engels', tema: 'fil', portada: 13868998, etiquetas: ['siglo xix', 'alemania', 'política', 'economía'] },
   { id: 'viajero', titulo: 'El viajero y su sombra', autor: 'Friedrich Nietzsche', tema: 'fil', portada: 13670345, etiquetas: ['siglo xix', 'alemania', 'aforismos', 'ética', 'existencia'] },
-  { id: 'tractatus', titulo: 'Tractatus logico-philosophicus', autor: 'Ludwig Wittgenstein', tema: 'fil', corto: 'Tractatus', etiquetas: ['siglo xx', 'lógica', 'lenguaje', 'aforismos', 'conocimiento'] },
+  { id: 'tractatus', titulo: 'Tractatus logico-philosophicus', autor: 'Ludwig Wittgenstein', tema: 'fil', corto: 'Tractatus', portada: 8275628, etiquetas: ['siglo xx', 'lógica', 'lenguaje', 'aforismos', 'conocimiento'] },
   { id: 'cimas', titulo: 'En las cimas de la desesperación', autor: 'Emil Cioran', tema: 'fil', portada: 13589555, etiquetas: ['siglo xx', 'pesimismo', 'nihilismo', 'aforismos', 'existencia'] },
-  { id: 'preocupaciones', titulo: 'Cómo suprimir las preocupaciones y disfrutar de la vida', autor: 'Dale Carnegie', tema: 'des', corto: 'Cómo suprimir las preocupaciones', etiquetas: ['hábitos', 'serenidad', 'clásico de autoayuda'] },
-  { id: 'habitos', titulo: 'Los 7 hábitos de la gente altamente efectiva', autor: 'Stephen R. Covey', tema: 'des', corto: 'Los 7 hábitos', portada: 15768194, etiquetas: ['hábitos', 'liderazgo', 'productividad'] },
-  { id: 'mananas', titulo: 'Mañanas milagrosas', autor: 'Hal Elrod', tema: 'des', portada: 13483010, etiquetas: ['hábitos', 'productividad', 'rutina'] },
-  { id: 'supere', titulo: 'Supere el no', autor: 'William Ury', tema: 'des', portada: 2292695, etiquetas: ['negociación', 'comunicación', 'liderazgo'] },
+  { id: 'preocupaciones', titulo: 'Cómo suprimir las preocupaciones y disfrutar de la vida', autor: 'Dale Carnegie', tema: 'des', corto: 'Cómo suprimir las preocupaciones', portada: 10332531, etiquetas: ['hábitos', 'serenidad', 'clásico de autoayuda'] },
+  { id: 'habitos', titulo: 'Los 7 hábitos de la gente altamente efectiva', autor: 'Stephen R. Covey', tema: 'des', corto: 'Los 7 hábitos', portada: 7383820, etiquetas: ['hábitos', 'liderazgo', 'productividad'] },
+  { id: 'mananas', titulo: 'Mañanas milagrosas', autor: 'Hal Elrod', tema: 'des', portada: 13601244, etiquetas: ['hábitos', 'productividad', 'rutina'] },
+  { id: 'supere', titulo: 'Supere el no', autor: 'William Ury', tema: 'des', portada: 14215142, etiquetas: ['negociación', 'comunicación', 'liderazgo'] },
   { id: 'creer', titulo: 'El poder de creer en uno mismo', autor: 'Orison Swett Marden', tema: 'des', portada: 12335142, etiquetas: ['mentalidad', 'confianza'] },
-  { id: 'piense', titulo: 'Piense y hágase rico', autor: 'Napoleon Hill', tema: 'des', portada: 12451465, etiquetas: ['mentalidad', 'dinero', 'clásico de autoayuda'] },
-  { id: 'dinero', titulo: 'Dinero: domina el juego', autor: 'Tony Robbins', tema: 'des', etiquetas: ['dinero', 'inversión', 'mentalidad'] },
+  { id: 'piense', titulo: 'Piense y hágase rico', autor: 'Napoleon Hill', tema: 'des', portada: 14091660, etiquetas: ['mentalidad', 'dinero', 'clásico de autoayuda'] },
+  { id: 'dinero', titulo: 'Dinero: domina el juego', autor: 'Tony Robbins', tema: 'des', portada: 12395967, etiquetas: ['dinero', 'inversión', 'mentalidad'] },
   { id: 'fundacion', titulo: 'Fundación', autor: 'Isaac Asimov', tema: 'lit', portada: 14560069, etiquetas: ['ciencia ficción', 'futuro', 'ciencia', 'política', 'poder'] },
   { id: 'padres', titulo: 'Padres e hijos', autor: 'Iván Turguénev', tema: 'lit', portada: 14042120, etiquetas: ['novela', 'rusia', 'siglo xix', 'nihilismo'] },
-  { id: 'vaso', titulo: 'El vaso de leche', autor: 'Manuel Rojas', tema: 'lit', etiquetas: ['cuento', 'chile', 'realismo'] },
-  { id: 'amor', titulo: 'El amor es un perro del infierno', autor: 'Charles Bukowski', tema: 'lit', portada: 4414678, etiquetas: ['poesía', 'estados unidos', 'realismo'] },
-  { id: 'hawking', titulo: 'Breves respuestas a las grandes preguntas', autor: 'Stephen Hawking', tema: 'cie', corto: 'Breves respuestas', portada: 14650324, etiquetas: ['ciencia', 'cosmos', 'futuro', 'divulgación'] },
+  { id: 'vaso', titulo: 'El vaso de leche', autor: 'Manuel Rojas', tema: 'lit', portada: 13922215, etiquetas: ['cuento', 'chile', 'realismo'] },
+  { id: 'amor', titulo: 'El amor es un perro del infierno', autor: 'Charles Bukowski', tema: 'lit', portada: 8571006, recorte: 0.643, etiquetas: ['poesía', 'estados unidos', 'realismo'] },
+  { id: 'hawking', titulo: 'Breves respuestas a las grandes preguntas', autor: 'Stephen Hawking', tema: 'cie', corto: 'Breves respuestas', portada: 8570293, etiquetas: ['ciencia', 'cosmos', 'futuro', 'divulgación'] },
   { id: 'testigos', titulo: 'Últimos testigos', autor: 'Svetlana Alexiévich', tema: 'cie', portada: 14598099, etiquetas: ['crónica', 'rusia', 'guerra', 'siglo xx', 'testimonio'] }
 ];
 
@@ -1592,24 +1596,25 @@ function loQueComparten(v) { return (v.mismoAutor ? 'Mismo autor' + (v.comunes.l
 
 /* ═══════════ Tapas: la portada pública o una dibujada ═══════════ */
 function tapa(l, grande, conAlt) {
-  // Siempre se dibuja una tapa propia; la foto pública (Open Library) se pone encima solo cuando termina de cargar.
-  const d = crear('div', 'tapa t-' + l.tema + (grande ? ' grande' : ''));
+  // Siempre se dibuja una tapa; la foto (de Open Library, o una tuya) se pone encima solo cuando termina de cargar.
+  const d = crear('div', 'tapa t-' + l.tema + (grande ? ' grande' : '')), dibujo = crear('div', 'tapa-dibujo');
   const h = semilla(l.id);
   d.style.setProperty('--d', (52 + h % 38) + '%'); d.style.setProperty('--px', (8 + (h >>> 4) % 50) + '%'); d.style.setProperty('--py', (30 + (h >>> 9) % 40) + '%');
-  const t = crear('span', 'tapa-titulo', l.titulo), a = crear('span', 'tapa-autor', l.autor);
-  t.setAttribute('aria-hidden', 'true'); a.setAttribute('aria-hidden', 'true');
-  d.appendChild(t); d.appendChild(a);
+  dibujo.setAttribute('aria-hidden', 'true');
+  dibujo.appendChild(crear('span', 'tapa-titulo', l.titulo)); dibujo.appendChild(crear('span', 'tapa-autor', l.autor)); d.appendChild(dibujo);
   if (l.portada) {
     const img = new Image();
     img.alt = conAlt ? 'Portada de «' + l.titulo + '»' : '';
     img.decoding = 'async'; if (!grande) img.loading = 'lazy';
+    if (l.recorte) img.style.aspectRatio = l.recorte;
     img.addEventListener('load', () => {
       if (img.naturalWidth < 20) { img.remove(); return; }            // Open Library responde 1×1 cuando no tiene la portada
-      if (img.naturalWidth / img.naturalHeight > 0.82) d.classList.add('entera');
       d.classList.add('con-imagen');
     });
     img.addEventListener('error', () => img.remove());
-    img.src = 'https://covers.openlibrary.org/b/id/' + l.portada + (grande ? '-L.jpg' : '-M.jpg');
+    const propia = typeof l.portada === 'string', foto = (talla) => propia ? l.portada : 'https://covers.openlibrary.org/b/id/' + l.portada + '-' + talla + '.jpg';
+    if (!grande && !propia) img.srcset = foto('M') + ' 1x, ' + foto('L') + ' 2x';   // la M mide 180 px de ancho: en pantallas finas se vería borrosa
+    img.src = foto(grande ? 'L' : 'M');
     d.appendChild(img);
   }
   return d;

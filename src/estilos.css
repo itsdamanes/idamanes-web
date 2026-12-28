@@ -145,16 +145,19 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }   /*
 .cajon-texto { color: var(--tenue); font-size: 15px; }
 
 /* ───────── Tapas: con imagen o dibujadas ───────── */
-.tapa { container-type: inline-size; position: relative; aspect-ratio: 2 / 3; border-radius: 4px 9px 9px 4px; overflow: hidden; background: var(--tc, var(--fondo-suave)); color: var(--sc, var(--texto)); border: 1.5px solid var(--bc, var(--linea)); display: flex; flex-direction: column; justify-content: space-between; padding: 12% 10% 10% 14%; box-shadow: 0 6px 16px rgba(11, 27, 58, .16); }
-.tapa::before { content: ''; position: absolute; left: 6%; top: 0; bottom: 0; border-left: 1px solid currentColor; opacity: .28; }
-.tapa::after { content: ''; position: absolute; width: var(--d, 70%); aspect-ratio: 1; left: var(--px, 40%); top: var(--py, 46%); border: 1px solid currentColor; border-radius: 50%; opacity: .22; }
+/* El hueco mide siempre 5:8. La foto conserva su propia proporción y se apoya abajo, como un libro en el estante:
+   así no se corta ningún título y la página no se mueve cuando la imagen termina de cargar. */
+.tapa { --caida: 0 6px 16px rgba(11, 27, 58, .16); position: relative; aspect-ratio: 5 / 8; border-radius: 4px 9px 9px 4px; color: var(--sc, var(--texto)); }
+.tapa-dibujo { container-type: inline-size; position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--tc, var(--fondo-suave)); border: 1.5px solid var(--bc, var(--linea)); display: flex; flex-direction: column; justify-content: space-between; padding: 12% 10% 10% 14%; box-shadow: var(--caida); transition: opacity .35s var(--suave), box-shadow .25s var(--suave); }
+.tapa-dibujo::before { content: ''; position: absolute; left: 6%; top: 0; bottom: 0; border-left: 1px solid currentColor; opacity: .28; }
+.tapa-dibujo::after { content: ''; position: absolute; width: var(--d, 70%); aspect-ratio: 1; left: var(--px, 40%); top: var(--py, 46%); border: 1px solid currentColor; border-radius: 50%; opacity: .22; }
 .tapa-titulo { position: relative; font-family: var(--titulos); font-weight: var(--peso-titulos); font-size: clamp(9px, 13.5cqw, 34px); line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
 .tapa-autor { position: relative; font-size: clamp(8px, 8.4cqw, 15px); line-height: 1.25; opacity: .88; }
-.tapa img { position: absolute; inset: -1.5px; z-index: 1; width: calc(100% + 3px); height: calc(100% + 3px); max-width: none; outline: 1px solid rgba(11, 27, 58, .14); outline-offset: -1px; object-fit: cover; opacity: 0; transition: opacity .35s var(--suave); }
-.tapa.con-imagen { border-color: transparent; background-clip: padding-box; }
+.tapa img { position: absolute; inset: auto 0 0; z-index: 1; width: 100%; height: auto; max-width: none; max-height: 100%; border-radius: inherit; box-shadow: var(--caida); outline: 1px solid rgba(11, 27, 58, .14); outline-offset: -1px; object-fit: cover; opacity: 0; transition: opacity .35s var(--suave), box-shadow .25s var(--suave); }
 .tapa.con-imagen img { opacity: 1; }
-.tapa.con-imagen.entera img { object-fit: contain; background: var(--fondo-suave); }
-.tapa.grande { border-radius: 6px 14px 14px 6px; box-shadow: var(--sombra); }
+.tapa.con-imagen .tapa-dibujo { opacity: 0; }
+.tapa.grande img, .mt-cabeza .tapa img { top: 0; bottom: auto; }          /* junto a un texto, se alinea con su primera línea */
+.tapa.grande { --caida: var(--sombra); border-radius: 6px 14px 14px 6px; }
 
 /* ───────── Literatura: cabecera y constelación ───────── */
 .lit-cabeza { padding-bottom: 8px; }
@@ -205,8 +208,8 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }   /*
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 22px; }
 .ver-todos { margin-top: 28px; }
 .ficha-libro { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--texto); }
-.ficha-libro .tapa { margin-bottom: 6px; transition: transform .25s var(--suave), box-shadow .25s var(--suave); }
-.ficha-libro:hover .tapa, .ficha-libro:focus-visible .tapa { transform: translateY(-6px) rotate(-1.2deg); box-shadow: var(--sombra); }
+.ficha-libro .tapa { margin-bottom: 6px; transition: transform .25s var(--suave); }
+.ficha-libro:hover .tapa, .ficha-libro:focus-visible .tapa { --caida: var(--sombra); transform: translateY(-6px) rotate(-1.2deg); }
 .fl-titulo { font-family: var(--titulos); font-weight: var(--peso-titulos); font-size: 18px; line-height: 1.2; }
 .fl-autor { font-size: 13px; color: var(--tenue); }
 .fl-nota { font-size: 13px; color: var(--tenue); }

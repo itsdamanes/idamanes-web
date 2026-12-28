@@ -88,7 +88,7 @@ En `src/datos.js`, dentro de `LIBROS`:
 
 ```js
 { id: 'mi-libro', titulo: 'Título', autor: 'Autora', tema: 'lit', etiquetas: ['novela', 'chile'],
-  portada: 1234567,        // opcional: número de portada en Open Library
+  portada: 1234567,        // opcional: número de portada en Open Library, o una imagen tuya
   resena: 'Mi reseña…',    // opcional
   estrellas: 4,            // opcional: mi nota, de 1 a 5
   paginas: 320 }           // opcional: define el grosor del lomo
@@ -98,7 +98,13 @@ En `src/datos.js`, dentro de `LIBROS`:
 - Las `etiquetas` crean las conexiones del mapa: dos libros se unen si comparten autor o etiquetas.
 - Para encontrar el número de portada: busca el libro en openlibrary.org, abre la edición y copia
   el número de la dirección de la imagen (`covers.openlibrary.org/b/id/NÚMERO-L.jpg`).
+  Mira la imagen antes de usarla: hay portadas de otro libro, páginas interiores, sellos de biblioteca encima
+  y algunas que avisan «This is not the actual book cover». Conviene que mida 300 px de ancho o más.
   Si no pones `portada`, el sitio dibuja una tapa con el título y el autor.
+- Para usar una foto de tu ejemplar, guárdala en `publicar/portadas/` y pon su dirección:
+  `portada: '/portadas/mi-libro.jpg'`. En la vista previa de un solo archivo se verá la tapa dibujada.
+- Si la foto es cuadrada, con la tapa al centro y márgenes blancos a los lados, agrega `recorte: 0.643`
+  (el ancho de la tapa dividido por su alto) y el sitio muestra solo la tapa.
 - Agrega también su título en inglés en `src/en/datos.json`, dentro de `libros` (`"mi-libro": ["Title"]`), sus
   etiquetas nuevas en `etiquetas` y, si escribiste `resena`, su traducción en `resenas` (`"mi-libro": "My review…"`).
   Si falta algo, `npm run build` se detiene y dice qué.
@@ -329,7 +335,7 @@ año y, cuando cambias algo, el nombre cambia y se bajan de nuevo. Los estilos y
 
 Las portadas de los libros siguen llegando desde Open Library: son imágenes de las editoriales y no me
 corresponde copiarlas a tu sitio. Si quieres servirlas tú, guárdalas en `publicar/portadas/` y cambia el
-campo `portada` de cada libro en `src/datos.js`.
+campo `portada` de cada libro en `src/datos.js` por la dirección de la imagen (`'/portadas/mi-libro.jpg'`).
 
 ### El sitio en inglés
 

@@ -1,6 +1,7 @@
 /* ═══════════ CONTENIDO PÚBLICO: edita aquí ═══════════
    Cada libro: id (no lo cambies una vez publicado), titulo, autor, tema y etiquetas.
-   Opcionales: corto (título breve para el lomo), portada (número de portada en Open Library),
+   Opcionales: corto (título breve para el lomo), portada (número de portada en Open Library, o una imagen tuya: '/portadas/mi-libro.jpg'),
+   recorte (ancho ÷ alto de la tapa, solo si esa foto trae márgenes blancos a los lados),
    resena (tu opinión) y estrellas (tu puntuación, de 1 a 5).
    Las etiquetas arman el mapa: dos libros se enlazan si comparten autor o etiquetas. */
 /* Dominios donde está publicado el sitio. El contador de visitas solo funciona ahí y en las vistas previas de Vercel. */
@@ -12,32 +13,32 @@ const TEMAS = { fil: 'Filosofía', des: 'Desarrollo personal', lit: 'Literatura'
 
 const LIBROS = [
   { id: 'apologia', titulo: 'Apología de Sócrates', autor: 'Platón', tema: 'fil', portada: 3350407, etiquetas: ['antigüedad', 'grecia', 'sócrates', 'ética', 'diálogo'] },
-  { id: 'criton', titulo: 'Critón', autor: 'Platón', tema: 'fil', etiquetas: ['antigüedad', 'grecia', 'sócrates', 'ética', 'política', 'diálogo'] },
+  { id: 'criton', titulo: 'Critón', autor: 'Platón', tema: 'fil', portada: 7900509, etiquetas: ['antigüedad', 'grecia', 'sócrates', 'ética', 'política', 'diálogo'] },
   { id: 'dialogos', titulo: 'Diálogos', autor: 'Platón', tema: 'fil', portada: 14409541, etiquetas: ['antigüedad', 'grecia', 'sócrates', 'metafísica', 'diálogo'] },
-  { id: 'presocraticos', titulo: 'Los presocráticos', autor: 'Varios autores', tema: 'fil', etiquetas: ['antigüedad', 'grecia', 'presocráticos', 'metafísica', 'cosmos'] },
+  { id: 'presocraticos', titulo: 'Los presocráticos', autor: 'Varios autores', tema: 'fil', portada: 5245490, etiquetas: ['antigüedad', 'grecia', 'presocráticos', 'metafísica', 'cosmos'] },
   { id: 'heraclito', titulo: 'Heráclito y Diógenes', autor: 'Guy Davenport (traductor)', tema: 'fil', portada: 6622630, etiquetas: ['antigüedad', 'grecia', 'presocráticos', 'aforismos', 'cinismo'] },
   { id: 'meditaciones', titulo: 'Meditaciones', autor: 'Marco Aurelio', tema: 'fil', portada: 10463661, etiquetas: ['antigüedad', 'roma', 'estoicismo', 'ética', 'aforismos', 'serenidad'] },
   { id: 'analectas', titulo: 'Analectas y otros tratados políticos y morales', autor: 'Confucio', tema: 'fil', corto: 'Analectas', portada: 12326755, etiquetas: ['antigüedad', 'china', 'ética', 'política', 'aforismos'] },
   { id: 'principe', titulo: 'El príncipe', autor: 'Nicolás Maquiavelo', tema: 'fil', portada: 14083564, etiquetas: ['renacimiento', 'italia', 'política', 'poder'] },
-  { id: 'metafisicas', titulo: 'Meditaciones metafísicas', autor: 'René Descartes', tema: 'fil', portada: 5233799, etiquetas: ['modernidad', 'francia', 'razón', 'conocimiento', 'metafísica'] },
+  { id: 'metafisicas', titulo: 'Meditaciones metafísicas', autor: 'René Descartes', tema: 'fil', portada: 10724711, etiquetas: ['modernidad', 'francia', 'razón', 'conocimiento', 'metafísica'] },
   { id: 'pensamientos', titulo: 'Pensamientos', autor: 'Blaise Pascal', tema: 'fil', portada: 13732797, etiquetas: ['modernidad', 'francia', 'fe', 'aforismos', 'existencia'] },
   { id: 'critica', titulo: 'Crítica de la razón pura', autor: 'Immanuel Kant', tema: 'fil', portada: 13221708, etiquetas: ['modernidad', 'alemania', 'razón', 'conocimiento', 'metafísica'] },
-  { id: 'manifiesto', titulo: 'El manifiesto comunista', autor: 'Karl Marx y Friedrich Engels', tema: 'fil', portada: 10671412, etiquetas: ['siglo xix', 'alemania', 'política', 'economía'] },
+  { id: 'manifiesto', titulo: 'El manifiesto comunista', autor: 'Karl Marx y Friedrich Engels', tema: 'fil', portada: 13868998, etiquetas: ['siglo xix', 'alemania', 'política', 'economía'] },
   { id: 'viajero', titulo: 'El viajero y su sombra', autor: 'Friedrich Nietzsche', tema: 'fil', portada: 13670345, etiquetas: ['siglo xix', 'alemania', 'aforismos', 'ética', 'existencia'] },
-  { id: 'tractatus', titulo: 'Tractatus logico-philosophicus', autor: 'Ludwig Wittgenstein', tema: 'fil', corto: 'Tractatus', etiquetas: ['siglo xx', 'lógica', 'lenguaje', 'aforismos', 'conocimiento'] },
+  { id: 'tractatus', titulo: 'Tractatus logico-philosophicus', autor: 'Ludwig Wittgenstein', tema: 'fil', corto: 'Tractatus', portada: 8275628, etiquetas: ['siglo xx', 'lógica', 'lenguaje', 'aforismos', 'conocimiento'] },
   { id: 'cimas', titulo: 'En las cimas de la desesperación', autor: 'Emil Cioran', tema: 'fil', portada: 13589555, etiquetas: ['siglo xx', 'pesimismo', 'nihilismo', 'aforismos', 'existencia'] },
-  { id: 'preocupaciones', titulo: 'Cómo suprimir las preocupaciones y disfrutar de la vida', autor: 'Dale Carnegie', tema: 'des', corto: 'Cómo suprimir las preocupaciones', etiquetas: ['hábitos', 'serenidad', 'clásico de autoayuda'] },
-  { id: 'habitos', titulo: 'Los 7 hábitos de la gente altamente efectiva', autor: 'Stephen R. Covey', tema: 'des', corto: 'Los 7 hábitos', portada: 15768194, etiquetas: ['hábitos', 'liderazgo', 'productividad'] },
-  { id: 'mananas', titulo: 'Mañanas milagrosas', autor: 'Hal Elrod', tema: 'des', portada: 13483010, etiquetas: ['hábitos', 'productividad', 'rutina'] },
-  { id: 'supere', titulo: 'Supere el no', autor: 'William Ury', tema: 'des', portada: 2292695, etiquetas: ['negociación', 'comunicación', 'liderazgo'] },
+  { id: 'preocupaciones', titulo: 'Cómo suprimir las preocupaciones y disfrutar de la vida', autor: 'Dale Carnegie', tema: 'des', corto: 'Cómo suprimir las preocupaciones', portada: 10332531, etiquetas: ['hábitos', 'serenidad', 'clásico de autoayuda'] },
+  { id: 'habitos', titulo: 'Los 7 hábitos de la gente altamente efectiva', autor: 'Stephen R. Covey', tema: 'des', corto: 'Los 7 hábitos', portada: 7383820, etiquetas: ['hábitos', 'liderazgo', 'productividad'] },
+  { id: 'mananas', titulo: 'Mañanas milagrosas', autor: 'Hal Elrod', tema: 'des', portada: 13601244, etiquetas: ['hábitos', 'productividad', 'rutina'] },
+  { id: 'supere', titulo: 'Supere el no', autor: 'William Ury', tema: 'des', portada: 14215142, etiquetas: ['negociación', 'comunicación', 'liderazgo'] },
   { id: 'creer', titulo: 'El poder de creer en uno mismo', autor: 'Orison Swett Marden', tema: 'des', portada: 12335142, etiquetas: ['mentalidad', 'confianza'] },
-  { id: 'piense', titulo: 'Piense y hágase rico', autor: 'Napoleon Hill', tema: 'des', portada: 12451465, etiquetas: ['mentalidad', 'dinero', 'clásico de autoayuda'] },
-  { id: 'dinero', titulo: 'Dinero: domina el juego', autor: 'Tony Robbins', tema: 'des', etiquetas: ['dinero', 'inversión', 'mentalidad'] },
+  { id: 'piense', titulo: 'Piense y hágase rico', autor: 'Napoleon Hill', tema: 'des', portada: 14091660, etiquetas: ['mentalidad', 'dinero', 'clásico de autoayuda'] },
+  { id: 'dinero', titulo: 'Dinero: domina el juego', autor: 'Tony Robbins', tema: 'des', portada: 12395967, etiquetas: ['dinero', 'inversión', 'mentalidad'] },
   { id: 'fundacion', titulo: 'Fundación', autor: 'Isaac Asimov', tema: 'lit', portada: 14560069, etiquetas: ['ciencia ficción', 'futuro', 'ciencia', 'política', 'poder'] },
   { id: 'padres', titulo: 'Padres e hijos', autor: 'Iván Turguénev', tema: 'lit', portada: 14042120, etiquetas: ['novela', 'rusia', 'siglo xix', 'nihilismo'] },
-  { id: 'vaso', titulo: 'El vaso de leche', autor: 'Manuel Rojas', tema: 'lit', etiquetas: ['cuento', 'chile', 'realismo'] },
-  { id: 'amor', titulo: 'El amor es un perro del infierno', autor: 'Charles Bukowski', tema: 'lit', portada: 4414678, etiquetas: ['poesía', 'estados unidos', 'realismo'] },
-  { id: 'hawking', titulo: 'Breves respuestas a las grandes preguntas', autor: 'Stephen Hawking', tema: 'cie', corto: 'Breves respuestas', portada: 14650324, etiquetas: ['ciencia', 'cosmos', 'futuro', 'divulgación'] },
+  { id: 'vaso', titulo: 'El vaso de leche', autor: 'Manuel Rojas', tema: 'lit', portada: 13922215, etiquetas: ['cuento', 'chile', 'realismo'] },
+  { id: 'amor', titulo: 'El amor es un perro del infierno', autor: 'Charles Bukowski', tema: 'lit', portada: 8571006, recorte: 0.643, etiquetas: ['poesía', 'estados unidos', 'realismo'] },
+  { id: 'hawking', titulo: 'Breves respuestas a las grandes preguntas', autor: 'Stephen Hawking', tema: 'cie', corto: 'Breves respuestas', portada: 8570293, etiquetas: ['ciencia', 'cosmos', 'futuro', 'divulgación'] },
   { id: 'testigos', titulo: 'Últimos testigos', autor: 'Svetlana Alexiévich', tema: 'cie', portada: 14598099, etiquetas: ['crónica', 'rusia', 'guerra', 'siglo xx', 'testimonio'] }
 ];
 
