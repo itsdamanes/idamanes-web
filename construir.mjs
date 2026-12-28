@@ -4,12 +4,13 @@
 // Uso: npm run build   (toma el código del currículum de codigo-cv.txt; si no están ni el código ni el currículum, conserva el que ya está cifrado)
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { traducirJs, traducirPlantilla } from './i18n.mjs';
 import * as esbuild from 'esbuild';
 
-const raiz = path.dirname(new URL(import.meta.url).pathname);
+const raiz = path.dirname(fileURLToPath(import.meta.url));
 const leer = (...p) => fs.readFileSync(path.join(raiz, ...p), 'utf8');
 // El código del currículum vive en codigo-cv.txt (fuera de git). También sirve la variable CODIGO_CV.
 // En una copia recién bajada de git no están ni el código ni src/cv-privado.json: ahí se conserva el currículum ya cifrado de publicar/datos/.
