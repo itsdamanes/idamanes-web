@@ -191,8 +191,8 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }   /*
 .tapa-dibujo::after { content: ''; position: absolute; width: var(--d, 70%); aspect-ratio: 1; left: var(--px, 40%); top: var(--py, 46%); border: 1px solid currentColor; border-radius: 50%; opacity: .22; }
 .tapa-titulo { position: relative; font-family: var(--titulos); font-weight: var(--peso-titulos); font-size: clamp(9px, 13.5cqw, 34px); line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
 .tapa-autor { position: relative; font-size: clamp(8px, 8.4cqw, 15px); line-height: 1.25; opacity: .88; }
-.tapa img { position: absolute; inset: auto 0 0; z-index: 1; width: 100%; height: auto; max-width: none; max-height: 100%; border-radius: inherit; box-shadow: var(--caida); outline: 1px solid rgba(11, 27, 58, .14); outline-offset: -1px; object-fit: cover; opacity: 0; transition: opacity .35s var(--suave), box-shadow .25s var(--suave); }
-.tapa.con-imagen img { opacity: 1; }
+.tapa img { position: absolute; inset: auto 0 0; z-index: 1; width: 100%; height: 100%; max-width: none; max-height: 100%; border-radius: inherit; box-shadow: var(--caida); outline: 1px solid rgba(11, 27, 58, .14); outline-offset: -1px; object-fit: cover; opacity: 0; transition: opacity .35s var(--suave), box-shadow .25s var(--suave); }
+.tapa.con-imagen img { height: auto; opacity: 1; }          /* antes de cargar ocupa todo el hueco: si midiera cero, el navegador creería que no está a la vista y no la pediría */
 .tapa.con-imagen .tapa-dibujo { opacity: 0; }
 .tapa.grande img, .mt-cabeza .tapa img { top: 0; bottom: auto; }          /* junto a un texto, se alinea con su primera línea */
 .tapa.grande { --caida: var(--sombra); border-radius: 6px 14px 14px 6px; }
