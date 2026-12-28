@@ -37,7 +37,7 @@ export function enNeon(url) {
   const sql = neon(url);
   async function pedir(consulta) {
     try { return await consulta(); } catch (e) { if (e.code !== '42P01') throw e; }          // 42P01: la tabla todavía no existe
-    try { await sql.query(TABLA); } catch (e) { if (e.code !== '23505' && e.code !== '42P07') throw e; }          // otro pedido la creó al mismo tiempo
+    try { await sql.query(TABLA); } catch (e) { if (!['23505', '42P07', '42710'].includes(e.code)) throw e; }          // otro pedido la creó al mismo tiempo
     return consulta();
   }
   return {
