@@ -24,15 +24,20 @@ const MEDIA_HORA = 30 * 60e3, POR_PERSONA = 5, CLAVES_MALAS = 10, POR_REVISAR = 
 const envios = new Map(), fallos = new Map();          // huella de la persona → momentos de sus envíos o claves malas (solo en memoria)
 
 /* ── La base de datos ── */
-const TABLA = `CREATE TABLE IF NOT EXISTS resenas (
-  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  libro text NOT NULL,
-  nombre text NOT NULL,
-  texto text NOT NULL,
-  nota smallint NOT NULL CHECK (nota BETWEEN 0 AND 5),
-  enviada timestamptz NOT NULL DEFAULT now(),
-  aprobada timestamptz
-)`;
+// Una sola instrucción, para que la tabla nunca quede a medias. La línea del ALTER la cierra a todo el que no sea su dueño, que es
+// esta función: Neon puede ofrecer la base por una API pública (Data API) y, sin eso, quien entrara por ahí leería o publicaría reseñas.
+const TABLA = `DO $$ BEGIN
+  CREATE TABLE IF NOT EXISTS resenas (
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    libro text NOT NULL,
+    nombre text NOT NULL,
+    texto text NOT NULL,
+    nota smallint NOT NULL CHECK (nota BETWEEN 0 AND 5),
+    enviada timestamptz NOT NULL DEFAULT now(),
+    aprobada timestamptz
+  );
+  ALTER TABLE resenas ENABLE ROW LEVEL SECURITY;
+END $$`;
 export function enNeon(url) {
   const sql = neon(url);
   async function pedir(consulta) {

@@ -82,7 +82,7 @@ await caso('si falla el aviso, la reseña se guarda igual; si falla la base, se 
 await caso('si varias visitas crean la tabla a la vez, ninguna falla', async () => {
   const { enNeon } = await cargar(), deAntes = globalThis.fetch, mal = (code) => new Response(JSON.stringify({ message: code, code }), { status: 400 });
   // responde como el servicio de Neon: la tabla no existe, crearla choca con otra visita y, al repetir, ya está
-  const conChoque = (code) => { let creada = false; globalThis.fetch = async (_, op) => { if (/^CREATE TABLE/.test(JSON.parse(op.body).query)) { creada = true; return mal(code); } return creada ? new Response(JSON.stringify({ command: 'SELECT', rowCount: 0, rows: [], fields: [] })) : mal('42P01'); }; return enNeon('postgresql://dueno:secreta@ep-prueba.us-east-1.aws.neon.tech/base').publicadas(); };
+  const conChoque = (code) => { let creada = false; globalThis.fetch = async (_, op) => { if (/CREATE TABLE/.test(JSON.parse(op.body).query)) { creada = true; return mal(code); } return creada ? new Response(JSON.stringify({ command: 'SELECT', rowCount: 0, rows: [], fields: [] })) : mal('42P01'); }; return enNeon('postgresql://dueno:secreta@ep-prueba.us-east-1.aws.neon.tech/base').publicadas(); };
   for (const code of ['23505', '42P07', '42710']) assert.deepEqual(await conChoque(code), [], code);
   await assert.rejects(conChoque('42501'), (e) => e.code === '42501', 'un error de verdad, como no tener permiso, no se esconde'); globalThis.fetch = deAntes;
 });

@@ -243,9 +243,10 @@ Mientras no haya una base de datos conectada, el sitio funciona igual y la secci
 
 Los nombres de los botones de Vercel pueden haber cambiado un poco.
 
-1. **La base de datos.** En vercel.com, proyecto `idamanes` → **Storage** → crea una base **Neon** (Postgres), con el plan
-   gratis y la región de Washington D. C. (`iad1`, donde Vercel ejecuta las funciones si no eliges otra), y conéctala al
-   proyecto. Eso agrega sola la variable `DATABASE_URL`. La tabla la crea el sitio la primera vez que la necesita.
+1. **La base de datos.** Ya está creada desde el 28 de diciembre de 2026: es de Neon (Postgres), se llama `idamanes-resenas`,
+   usa el plan gratis y está en Washington D. C. (`iad1`, donde Vercel ejecuta las funciones si no eliges otra). Quedó conectada a
+   Producción y a las vistas previas, y de ahí sale la variable `DATABASE_URL`. La tabla la crea el sitio la primera vez que la
+   necesita. Para verla o rehacerla: vercel.com, proyecto `idamanes` → **Storage**.
 2. **La clave del panel.** En **Settings → Environment Variables** agrega `RESENAS_CLAVE`, con una contraseña de 16
    caracteres o más. Es la que pide `/moderar`; guárdala en tu gestor de contraseñas y no la escribas en ningún archivo.
 3. **Publica** el sitio (más abajo): las variables valen desde la publicación siguiente.
@@ -262,6 +263,8 @@ Para cambiar la clave, cambia la variable y vuelve a publicar.
 - Tras diez claves equivocadas, `/moderar` deja de responderle a esa conexión durante media hora.
 - El panel recuerda la clave en el navegador donde entraste, hasta que presiones **Salir**. No lo dejes abierto en un
   computador ajeno.
+- La tabla solo le responde a la función del sitio. Neon trae activado un servicio de registro de usuarios que aquí no se usa, con una
+  API pública de datos; aunque alguien entrara por ahí, no podría ver ni cambiar ninguna reseña.
 - React se descarga solo al abrir `/moderar`: quien visita el sitio no lo carga.
 
 ## Publicarlo en Vercel
@@ -285,7 +288,7 @@ Antes de pasar a producción:
 
 1. Pon tu propio código del currículum (`node cambiar-codigo.mjs`, desde la carpeta del proyecto).
 2. Activa Analytics en el proyecto (arriba) y, si quieres avisos, agrega la variable del canal.
-3. Conecta la base de datos y la clave de las reseñas: la portada invita a leerlas y, sin la base, la sección no aparece.
+3. Agrega la clave de las reseñas (`RESENAS_CLAVE`): sin ella la gente puede enviarlas, pero tú no puedes aprobarlas.
 4. Revisa la vista previa en el computador y en el teléfono.
 
 Cada vez que cambies algo: `npm run build` y otra vez `npx vercel --prod` desde `publicar/`.
