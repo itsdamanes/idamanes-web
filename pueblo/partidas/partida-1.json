@@ -1,0 +1,272 @@
+{
+  "semilla": 8771,
+  "modelo": "claude-opus-5-6",
+  "modo": "una-conversacion",
+  "fecha": "2026-12-29",
+  "decisiones": [
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "El tesoro alcanza justo, y lo quiero gastar en lo único que sigue trabajando cuando uno se va. Si espero un año tranquilo, no habrá escuela nunca.",
+          "ley": "escuela",
+          "discurso": "Se quemaron los talleres y todos preguntan cómo levantarlos. ¿Y quién enseñará el oficio al que viene después? Una escuela le devuelve al artesano más que un techo: le devuelve un lugar en la ciudad."
+        },
+        "maquiavelo": {
+          "pensamiento": "Treinta y cinco monedas no son un tesoro, son una tentación. Necesito llegar al verano con la caja llena, y los comerciantes contentos son baratos de mantener.",
+          "ley": "mercado",
+          "discurso": "Un incendio se apaga con agua, pero se repara con dinero, y dinero es lo que nos falta. Abramos el mercado esta primavera. Cuando haya monedas en la caja, discutiremos qué es lo justo."
+        },
+        "marx": {
+          "pensamiento": "Sé que no tengo los votos. Quiero que quede dicho desde la primera sesión de quién es la tierra, y ver quién se incomoda.",
+          "ley": "tierras",
+          "discurso": "El fuego quemó los talleres de quienes trabajan, no los depósitos de quienes venden. Antes de repartir consuelos, preguntemos de quién es el campo que nos da de comer. Yo propongo que sea de todos."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "marx",
+          "razon": "Entre abrir el mercado y ordenar la tierra, prefiero la ley que se pregunta qué le corresponde a cada uno, aunque tema el precio."
+        },
+        "maquiavelo": {
+          "por": "platon",
+          "razon": "Vaciar la caja en la primera estación es imprudente. Pero quitarles la tierra a los que pueden conspirar es peor, así que voto por la escuela."
+        },
+        "marx": {
+          "por": "platon",
+          "razon": "Una escuela no cambia quién es el dueño, pero prefiero artesanos que lean a comerciantes que engorden."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "Fundé la escuela y dejé la caja en ocho monedas. Me toca a mí proponer cómo se llena, y prefiero que lo paguen quienes no lo van a sentir en la mesa.",
+          "ley": "riqueza",
+          "discurso": "¿Qué es más peligroso para una ciudad, que falte dinero o que unos pocos tengan tanto que ya no se sientan parte de ella? Pidamos más a quien más tiene. No como castigo, sino para que sigamos siendo una sola ciudad y no dos."
+        },
+        "maquiavelo": {
+          "pensamiento": "Presido, y nadie quiere mi mercado. Da igual: si Platón pide el impuesto a los ricos, el dinero entra lo mismo y el odio se lo lleva él.",
+          "ley": "mercado",
+          "discurso": "Tenemos ocho monedas y seis estaciones por delante. Con eso no se paga ni una guardia ni una mala noticia. El verano es para llenar el granero y también la caja."
+        },
+        "marx": {
+          "pensamiento": "Si Maquiavelo teme por la caja, votará el impuesto. Me sirve: insisto con la tierra y termino votando por lo que sí puede salir.",
+          "ley": "tierras",
+          "discurso": "Este verano el campo dará setenta medidas de grano. Las siembran los campesinos, las cosechan los campesinos y otros deciden el precio. Mientras eso no cambie, lo demás son parches."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "maquiavelo",
+          "razon": "No me gusta el mercado como maestro, pero quitar tierras justo antes de la cosecha es jugar con el pan."
+        },
+        "maquiavelo": {
+          "por": "platon",
+          "razon": "Es dinero, llega hoy y los comerciantes están de buen ánimo. Mejor cobrarles ahora que cuando estén enojados."
+        },
+        "marx": {
+          "por": "platon",
+          "razon": "No toca la raíz, pero por una vez paga el que puede. Lo voto sin entusiasmo y con gusto."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "Ocho muertos y todos buscan un culpable. Quiero darles una obra. Una ciudad que construye algo junta deja de contar a sus muertos en voz alta.",
+          "ley": "riego",
+          "discurso": "Hemos perdido a ocho de los nuestros. ¿Qué le debemos a quien queda: un consuelo de un día o un campo que rinda más cada año? Construyamos las acequias mientras el granero está lleno y todavía hay manos."
+        },
+        "maquiavelo": {
+          "pensamiento": "La gente con miedo escucha a cualquiera. Prefiero que esté bailando. Son veinte monedas y todavía me quedan para un apuro.",
+          "ley": "fiesta",
+          "discurso": "El miedo mata más gobiernos que la peste. Demos una fiesta de cosecha, con pan y música, y que cada barrio vea que seguimos aquí. Un pueblo que se junta a celebrar no se junta a conspirar."
+        },
+        "marx": {
+          "pensamiento": "Hay ochenta medidas en el granero y gente enferma con hambre. Si ni siquiera esto pasa, sabré para quién gobiernan mis colegas.",
+          "ley": "reparto",
+          "discurso": "No propongo caridad. Ese grano lo cosecharon ellos hace tres meses y está bajo llave mientras se mueren. Abran el granero: es devolver, no regalar."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "marx",
+          "razon": "Repartir grano en plena peste es atender primero a la parte enferma del cuerpo. No veo nada injusto en eso."
+        },
+        "maquiavelo": {
+          "por": "platon",
+          "razon": "Cuarenta monedas duelen, pero es la única obra que después paga sola. Un príncipe que da de comer dos veranos seguidos duerme tranquilo."
+        },
+        "marx": {
+          "por": "platon",
+          "razon": "Si no quieren abrir el granero, al menos que el campo produzca más. La acequia la usarán los que trabajan, y tarde o temprano preguntarán de quién es."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "El granero está lleno y es invierno. Si no reparto ahora, ¿para qué lo llenamos? También me inquieta que los comerciantes sean hoy los más descontentos.",
+          "ley": "reparto",
+          "discurso": "El verano pasado la ciudad trabajó y en otoño la ciudad enterró a sus muertos. Ahora hay ciento doce medidas guardadas. ¿No es este el momento en que un granero se parece más a la justicia? Repartamos una parte."
+        },
+        "maquiavelo": {
+          "pensamiento": "Marx volverá con la tierra y nadie lo seguirá. Preside Platón: si provoco un empate decide él, y sé que le preocupan los comerciantes. Hoy mi voto vale más perdido que ganado.",
+          "ley": "mercado",
+          "discurso": "Catorce monedas. Eso vale hoy este gobierno. Abramos el mercado mientras sobra grano: los comerciantes respiran, la caja se llena y nadie pasa hambre por ello."
+        },
+        "marx": {
+          "pensamiento": "La acequia ya está hecha con el dinero de todos. Es el momento exacto para preguntar a quién le riega el campo.",
+          "ley": "tierras",
+          "discurso": "Entre todos pagamos una acequia que hizo valer más la tierra. ¿Subió el salario de quien la trabaja? No. Subió el precio del terreno de quien la posee. Pongamos esa tierra en común."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "maquiavelo",
+          "razon": "Un cuerpo se enferma también por la parte que nadie mira. Los comerciantes pagaron el impuesto del verano y desde entonces nadie les ha preguntado nada."
+        },
+        "maquiavelo": {
+          "por": "marx",
+          "razon": "Escuchemos a Marx por una vez. Nadie podrá decir que aquí no se discutió la cuestión de la tierra."
+        },
+        "marx": {
+          "por": "platon",
+          "razon": "Por fin alguien abre el granero. No es lo que pedí, pero se come."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "En invierno desempaté a favor del mercado y ahora entiendo que alguien contaba con eso. Una ciudad necesita guardianes, y quizá también los necesita su gobierno.",
+          "ley": "guardia",
+          "discurso": "La caravana nos dejó veinte monedas y también la noticia de que las tenemos. ¿Quién cuida lo que es de todos? Propongo una guardia que responda a la ciudad y no a quien más le pague."
+        },
+        "maquiavelo": {
+          "pensamiento": "Propongo la acequia porque nadie puede odiarla. Lo que quiero de verdad es la guardia, y Platón la va a pedir por mí. Si hay empate, presido yo.",
+          "ley": "riego",
+          "discurso": "Sesenta monedas en primavera son una buena cosecha en verano. Agrandemos las acequias. Un granero lleno le quita razones a cualquiera que quiera derribarnos."
+        },
+        "marx": {
+          "pensamiento": "En invierno Maquiavelo votó por mí y ganó el mercado. No fue un error suyo. Desde hoy cuento los votos antes de escuchar los discursos.",
+          "ley": "tierras",
+          "discurso": "Los comerciantes nunca estuvieron tan contentos y la igualdad nunca cayó tan rápido. No son dos noticias, es una sola. La tierra en común es la manera de escribir la siguiente."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "marx",
+          "razon": "La igualdad cayó diez puntos en un invierno, y fue con mi voto. Hoy miro la tierra con otros ojos."
+        },
+        "maquiavelo": {
+          "por": "platon",
+          "razon": "Una caja llena sin nadie que la cuide es de quien llegue primero. La guardia de Platón es la decisión más seria de esta mesa."
+        },
+        "marx": {
+          "por": "maquiavelo",
+          "razon": "Entre una acequia y una guardia armada elijo la acequia. Ya sabemos a quién terminan cuidando los guardias."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "No me volví discípulo de Marx. Pero llevo cinco estaciones viendo cómo la riqueza tira de un solo lado de la ciudad, y una lira con una cuerda tan tensa no suena.",
+          "ley": "tierras",
+          "discurso": "Siempre temí que esta ley partiera la ciudad en dos. Hoy me pregunto si no lo está ya. Que quienes la gobiernan y la cuidan no tengan más tierra que los demás: propongo lo mismo que Marx, y por una razón distinta."
+        },
+        "maquiavelo": {
+          "pensamiento": "Los veo mirarse. Si los dos piden lo mismo, no hay cuenta que me salve: solo puedo quedar bien con los campesinos cuando pase.",
+          "ley": "compra",
+          "discurso": "La plaga se comió treinta medidas. Compremos grano hoy, antes de que se note en las mesas, y dejemos las grandes ideas para un año sin ratas."
+        },
+        "marx": {
+          "pensamiento": "Presido, así que el empate es mío, pero no puedo elegir mi propia ley. Necesito que alguien más la pida. Creo que a Platón le duele todavía lo del invierno.",
+          "ley": "tierras",
+          "discurso": "La plaga se llevó el grano del que siembra. El oro del que vende sigue intacto. Es la quinta vez que pido lo mismo: la tierra, en común. Pregunten en la plaza si exagero."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "marx",
+          "razon": "Llegamos al mismo lugar por caminos opuestos. Prefiero votar una ley justa en boca de otro que una cómoda en la mía."
+        },
+        "maquiavelo": {
+          "por": "platon",
+          "razon": "Sé contar hasta dos. Si la ley va a salir, que salga también con mi voto, y que los campesinos lo recuerden."
+        },
+        "marx": {
+          "por": "platon",
+          "razon": "Dice que sus razones son otras. Perfecto. La tierra no pregunta por las razones, pregunta por el dueño."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "La primera peste me encontró proponiendo una obra. Vuelvo a hacerlo, pero esta vez ya sé que no fue la obra lo que recordaron: fue el hambre de quienes esperaban.",
+          "ley": "riego",
+          "discurso": "Otra vez la peste, otra vez ocho nombres. Podemos volver a construir juntos, porque el campo perdió fuerza con el cambio de manos. Pero escucharé primero a quien traiga algo más urgente."
+        },
+        "maquiavelo": {
+          "pensamiento": "Los comerciantes perdieron la tierra y ahora entierran a sus muertos. Necesito que tengan una noche buena antes de que empiecen a reunirse sin invitarme.",
+          "ley": "fiesta",
+          "discurso": "Hace un año pedí una fiesta en plena peste y me miraron como a un cínico. Sigo pensando lo mismo: la gente perdona el dolor, pero no la soledad."
+        },
+        "marx": {
+          "pensamiento": "Hace un año me dijeron que no con el granero lleno. Quiero ver si algo cambió en ellos o solo en los títulos de propiedad.",
+          "ley": "reparto",
+          "discurso": "Misma peste, mismo granero, misma pregunta. El otoño pasado se quedó cerrado. Esta vez el grano sale de una tierra que es de todos, así que ya nadie puede decir que está regalando algo suyo."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "marx",
+          "razon": "En la primera peste voté por abrir el granero y no alcanzó. Hoy tampoco cambio de voto."
+        },
+        "maquiavelo": {
+          "por": "marx",
+          "razon": "El granero está lleno y los artesanos flaquean. Repartir hoy es barato, y no pienso quedar como el único que cerró la puerta."
+        },
+        "marx": {
+          "por": "maquiavelo",
+          "razon": "Entre más acequias y una noche de música, hoy voto por la música. Los muertos también eran gente alegre."
+        }
+      }
+    },
+    {
+      "propuestas": {
+        "platon": {
+          "pensamiento": "En la primera sesión ardían los talleres y pedí una escuela. Hoy vuelven a arder y los artesanos ya saben levantarlos. Creo que nos toca agradecer, aunque la idea sea de Maquiavelo.",
+          "ley": "fiesta",
+          "discurso": "Empezamos con un incendio y terminamos con otro. Entre los dos hay una escuela, una acequia, una guardia y una tierra compartida. ¿No conviene que la ciudad se mire a sí misma una noche y se reconozca? Hagamos la fiesta que negamos dos veces."
+        },
+        "maquiavelo": {
+          "pensamiento": "Presido el último invierno. Los comerciantes son el grupo más bajo y nadie más los va a nombrar. Si no sale, me basta con la fiesta.",
+          "ley": "mercado",
+          "discurso": "Los comerciantes perdieron la tierra y no se rebelaron. Eso también se paga. Abramos el mercado este invierno y que nadie termine esta historia como enemigo."
+        },
+        "marx": {
+          "pensamiento": "No terminamos nada: apenas empezó. Quiero dejar una obra que alguien tenga que administrar en común el año que viene.",
+          "ley": "riego",
+          "discurso": "La tierra en común rindió un poco menos, y ya escucho a quienes lo celebran. Respondamos con trabajo: más acequias, hechas y manejadas por quienes las usan."
+        }
+      },
+      "votos": {
+        "platon": {
+          "por": "marx",
+          "razon": "Dejar la acequia más larga de lo que la encontramos es una buena última ley."
+        },
+        "maquiavelo": {
+          "por": "platon",
+          "razon": "Dos veces la propuse y dos veces la perdí. No voy a votar en contra solo porque ahora la firme un filósofo."
+        },
+        "marx": {
+          "por": "platon",
+          "razon": "Que bailen. Los que cosecharon, los que martillaron y hasta los que vendieron. Mañana seguimos discutiendo."
+        }
+      }
+    }
+  ]
+}

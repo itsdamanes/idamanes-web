@@ -216,6 +216,8 @@ const [apiResenas, panel] = await Promise.all([
 ]);
 guardar('api/resenas.mjs', '// Lo genera "npm run build" a partir de src/api/resenas.js: los cambios se hacen allá.\n' + apiResenas);
 guardar('moderar.html', leer('src', 'moderar.html').replace('{{estilos}}', urlCss).replace('{{guion}}', conHuella('moderar', 'js', panel)));
+// ── El pueblo que gobiernan tres filósofos, en /pueblo (las reglas y las partidas están en pueblo/) ──
+guardar('pueblo.html', leer('src', 'pueblo.html').replace('{{estilos}}', urlCss).replace('{{guion}}', conHuella('pueblo', 'js', await empaquetar(['pueblo.js'], { platform: 'browser', format: 'iife', target: 'es2020', minify: true }))));
 guardar('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + mapa.join('\n') + '\n</urlset>\n');
 guardar('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + SITIO + '/sitemap.xml\n');
 
