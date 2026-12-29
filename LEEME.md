@@ -264,6 +264,29 @@ Para cambiar la clave, cambia la variable y vuelve a publicar.
   computador ajeno.
 - React se descarga solo al abrir `/moderar`: quien visita el sitio no lo carga.
 
+## El pueblo que gobiernan tres filósofos
+
+En `/pueblo` se ve la repetición de una partida: una IA interpreta a Platón, Maquiavelo y Marx, que gobiernan un pueblo durante
+ocho estaciones. La página es estática y no consulta a ninguna IA, así que las visitas no cuestan nada. Por ahora solo está en
+español, ninguna página del sitio la enlaza y pide a los buscadores que no la muestren.
+
+- `pueblo/reglas.js`: las leyes, los sucesos y todas las cuentas. Sin IA.
+- `pueblo/personajes.js`: cómo piensa cada gobernante.
+- `pueblo/partidas/`: solo guardan decisiones; la página vuelve a calcular el resto. Si cambias las reglas, las partidas viejas
+  pueden dejar de ser válidas: `npm test` avisa.
+- La página muestra `partida-1.json`. Para mostrar otra, cambia ese nombre al comienzo de `src/pueblo.js` y ejecuta `npm run build`.
+
+Para crear otra partida, en la que cada gobernante es una consulta aparte a Claude:
+
+```bash
+ant auth login   # o la variable ANTHROPIC_API_KEY; el programa ant: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+npm run pueblo -- --semilla 7 --tope 5
+```
+
+Son 48 consultas que se pagan por uso. `--tope` es el gasto máximo en dólares: al alcanzarlo, no hace más consultas y la partida
+no se guarda. El gasto real puede pasarse por las consultas que ya iban en camino. La primera partida es distinta: la jugó
+Claude en una sola conversación, y la página lo dice.
+
 ## Publicarlo en Vercel
 
 Se publica **solo la carpeta `publicar/`**. Ahí no hay nada privado: el currículum va cifrado en

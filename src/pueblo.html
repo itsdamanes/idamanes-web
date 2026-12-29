@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres filósofos gobiernan un pueblo · Ignacio Damanes</title>
+<meta name="description" content="Una IA interpreta a Platón, Maquiavelo y Marx, que gobiernan un pueblo durante dos años. Mira qué dicen, qué piensan y a quién le dan su voto.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('idamanes-tema'); } catch (e) {}
+  if (t !== 'claro' && t !== 'oscuro') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro';
+  document.documentElement.setAttribute('data-tema', t);
+})();
+</script>
+<link rel="stylesheet" href="{{estilos}}">
+<style>
+.pueblo { padding-top: 24px; padding-bottom: 72px; }
+.pueblo h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.02; text-wrap: balance; }
+.pueblo .bajada { margin-top: 12px; }
+.linea-tiempo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 28px; }
+.linea-tiempo button { min-height: 48px; padding: 8px 4px 6px; border: 0; border-top: 4px solid var(--linea); background: transparent; font-size: 14px; text-align: left; color: var(--tenue); }
+.linea-tiempo button.vista-ya { border-top-color: var(--acento); }
+.linea-tiempo button[aria-current] { color: var(--texto); font-weight: 600; border-top-color: var(--texto); }
+.linea-tiempo .corto { display: none; }
+.escena { margin-top: 12px; border-radius: 18px; overflow: hidden; background: #CFE3FA; }
+.escena svg { display: block; width: 100%; height: auto; }
+.mando { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; background: var(--fondo); border-top: 1px solid var(--linea); margin-top: 28px; }
+.mando .aviso { margin-left: auto; min-height: 0; }
+.cifras { display: grid; grid-template-columns: repeat(4, auto) minmax(260px, 1.5fr); gap: 16px 32px; padding: 20px 0; border-bottom: 1px solid var(--linea); align-items: start; }
+.cifra dt, .animo dt { font-size: 14px; color: var(--tenue); }
+.cifra dd { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cifra small { display: block; font-size: 14px; font-weight: 400; color: var(--tenue); min-height: 21px; }
+.cifras, .cifras dl { margin: 0; }
+.animo { display: grid; gap: 6px; }
+.animo div { display: grid; grid-template-columns: 100px 1fr 74px; gap: 10px; align-items: center; }
+.animo dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.medidor { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--acento) 18%, var(--fondo)); overflow: hidden; }
+.medidor i { display: block; height: 100%; border-radius: 4px; background: var(--acento); transition: width .6s var(--suave); }
+.suceso { padding-top: 24px; }
+.suceso h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+.suceso p { margin-top: 6px; font-size: 18px; max-width: 65ch; }
+.debate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; }
+.voz { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.voz-cabeza { display: flex; align-items: center; gap: 12px; }
+.voz-cabeza svg { width: 60px; height: 60px; flex: none; }
+.voz h3 { font-size: 24px; line-height: 1.1; }
+.voz h3 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.voz .ley { font-weight: 600; }
+.voz .efecto { font-size: 14px; color: var(--tenue); }
+.voz .dicho { font-size: 17px; line-height: 1.55; }
+.voz .secreto { padding: 12px 16px; border-radius: 14px; background: var(--fondo-suave); font-size: 15px; }
+.voz .secreto b, .voz .voto b { display: block; font-weight: 600; }
+.voz .voto { border-top: 1px solid var(--linea); padding-top: 12px; font-size: 15px; width: 100%; }
+.fin { margin-top: 32px; padding: 28px; border-radius: 18px; background: var(--fondo-suave); }
+.fin h2 { font-size: 32px; line-height: 1.1; margin-bottom: 8px; }
+.fin p { max-width: 65ch; }
+.fin ol { margin-top: 16px; display: grid; gap: 4px; }
+.nota-pueblo { margin-top: 48px; max-width: 70ch; }
+.nota-pueblo summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.nota-pueblo p { margin-bottom: 12px; }
+.nota-pueblo li { margin-bottom: 6px; }
+@media (max-width: 860px) {
+  .contenedor { padding-left: 20px; padding-right: 20px; }
+  .debate { grid-template-columns: 1fr; gap: 36px; }
+  .cifras { grid-template-columns: 1fr 1fr; }
+  .cifras .animo { grid-column: 1 / -1; }
+  .linea-tiempo .largo { display: none; } .linea-tiempo .corto { display: inline; }
+  .linea-tiempo button { text-align: center; }
+  .mando { gap: 6px; padding: 8px 0; }
+  .mando .boton { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+  .mando #seguir { flex: 1; }
+  .mando .aviso { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .medidor i { transition: none; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#pueblo">Saltar al contenido</a>
+<header class="cabecera"><div class="contenedor barra"><a class="marca" href="/">Ignacio Damanes</a><a class="volver" href="/literatura">Ir a la biblioteca</a></div></header>
+<main class="contenedor pueblo" id="pueblo">
+  <h1 class="titulo">Tres filósofos gobiernan un pueblo</h1>
+  <p class="bajada">Una IA interpreta a Platón, Maquiavelo y Marx durante dos años. En cada estación proponen una ley, votan y el pueblo carga con el resultado. Nadie puede votar por su propia propuesta.</p>
+  <nav class="linea-tiempo" id="tiempo" aria-label="Estaciones"></nav>
+  <div class="escena" id="escena"></div>
+  <div class="cifras" id="cifras"></div>
+  <div id="acto" aria-live="polite"></div>
+  <div class="mando">
+    <button class="boton linea" id="atras" type="button">Atrás</button>
+    <button class="boton" id="seguir" type="button">Siguiente</button>
+    <button class="boton linea" id="solo" type="button" aria-pressed="false">Reproducir</button>
+    <span class="aviso" id="donde"></span>
+  </div>
+  <details class="nota-pueblo">
+    <summary>Cómo funciona esta simulación</summary>
+    <p id="nota-modo"></p>
+    <p>Los discursos son interpretaciones de una IA, no citas de sus libros. Las cifras no las inventa la IA: las calcula un programa con reglas fijas. Lo que ocurre en cada estación se sorteó antes de empezar, sin que los gobernantes lo supieran.</p>
+    <p>Estas son las leyes que podían proponer:</p>
+    <ul id="leyes"></ul>
+  </details>
+</main>
+<script defer src="{{guion}}"></script>
+</body>
+</html>
